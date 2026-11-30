@@ -21,15 +21,14 @@ public class BundleRepository : IBundleRepository
                 SELECT g.GoldenScrollID, g.RoomName,
                        b.BundleID, b.BundleIndex,
                        b.InternalName AS BundleInternalName, b.Name AS BundleName,
-                       s.BundleItemSlotID, s.BundleItemSlotIndex,
+                       s.BundleItemSlotID, s.BundleItemSlotIndex, s.ItemID AS BundleItemID,
                        CAST(COALESCE(sp.IsFilled, 0) AS BIT) AS IsFilled
                 FROM GoldenScroll g
                 JOIN Bundle b ON b.GoldenScroll_GoldenScrollID = g.GoldenScrollID
-                JOIN BundleItemSlot_has_Bundle bs ON bs.Bundle_BundleID = b.BundleID
-                JOIN BundleItemSlot s ON s.BundleItemSlotID = bs.BundleItemSlot_BundleItemSlotID
-                LEFT JOIN Save sv ON sv.SaveFolderName = @saveFolderName
-                LEFT JOIN SaveProgress sp ON sp.SaveID = sv.SaveID
-                                         AND sp.BundleItemSlotID = s.BundleItemSlotID
+                JOIN BundleItemSlot s ON s.Bundle_BundleID = b.BundleID
+                LEFT JOIN [Save] sv ON sv.SaveFolderName = @saveFolderName
+                LEFT JOIN SaveSlotProgress sp ON sp.Save_ID = sv.ID
+                                             AND sp.BundleItemSlot_BundleItemSlotID = s.BundleItemSlotID
                 ORDER BY g.GoldenScrollID, b.BundleIndex, s.BundleItemSlotIndex";
 
         //Hjælpe Variabler.
@@ -81,6 +80,7 @@ public class BundleRepository : IBundleRepository
                     {
                         BundleItemSlotID = (int)reader["BundleItemSlotID"],
                         BundleItemSlotIndex = (int)reader["BundleItemSlotIndex"],
+                        BundleItemID = (string)reader["BundleItemID"],
                         IsFilled = Convert.ToBoolean(reader["IsFilled"])
                     });
                 }
@@ -93,16 +93,27 @@ public class BundleRepository : IBundleRepository
     // Gemmer fremskridtet for en save i én transaktion
     public bool SaveProgress(string saveFolderName, List<GoldenScroll> rooms)
     {
-        string findSaveSql = "SELECT SaveID FROM Save WHERE SaveFolderName = @saveFolderName";
+        string findSaveSql = "SELECT ID FROM [Save] WHERE SaveFolderName = @saveFolderName";
 
-        // Opdaterer rækken, og opretter den hvis den ikke findes endnu
+        // Finder slotten ud fra spillets indeks, opdaterer rækken og opretter den hvis den ikke findes endnu
         string upsertSql = @"
-            UPDATE SaveProgress
+            DECLARE @slotID INT;
+
+            SELECT @slotID = s.BundleItemSlotID
+            FROM BundleItemSlot s
+            JOIN Bundle b ON b.BundleID = s.Bundle_BundleID
+            WHERE b.BundleIndex = @bundleIndex
+              AND s.BundleItemSlotIndex = @slotIndex;
+
+            IF @slotID IS NULL
+                THROW 50001, 'Slotten findes ikke i databasen', 1;
+
+            UPDATE SaveSlotProgress
             SET IsFilled = @isFilled
-            WHERE SaveID = @saveID AND BundleItemSlotID = @slotID;
+            WHERE Save_ID = @saveID AND BundleItemSlot_BundleItemSlotID = @slotID;
 
             IF @@ROWCOUNT = 0
-                INSERT INTO SaveProgress (SaveID, BundleItemSlotID, IsFilled)
+                INSERT INTO SaveSlotProgress (Save_ID, BundleItemSlot_BundleItemSlotID, IsFilled)
                 VALUES (@saveID, @slotID, @isFilled);";
 
         using (SqlConnection connection = new SqlConnection(connectionString))
@@ -131,7 +142,8 @@ public class BundleRepository : IBundleRepository
                     using (SqlCommand command = new SqlCommand(upsertSql, connection, transaction))
                     {
                         command.Parameters.AddWithValue("@saveID", saveID);
-                        SqlParameter slotParameter = command.Parameters.Add("@slotID", SqlDbType.Int);
+                        SqlParameter bundleParameter = command.Parameters.Add("@bundleIndex", SqlDbType.Int);
+                        SqlParameter slotParameter = command.Parameters.Add("@slotIndex", SqlDbType.Int);
                         SqlParameter filledParameter = command.Parameters.Add("@isFilled", SqlDbType.Bit);
 
                         foreach (GoldenScroll room in rooms)
@@ -140,7 +152,8 @@ public class BundleRepository : IBundleRepository
                             {
                                 foreach (BundleItemSlot slot in bundle.Slots)
                                 {
-                                    slotParameter.Value = slot.BundleItemSlotID;
+                                    bundleParameter.Value = bundle.BundleIndex;
+                                    slotParameter.Value = slot.BundleItemSlotIndex;
                                     filledParameter.Value = slot.IsFilled;
                                     command.ExecuteNonQuery();
                                 }
