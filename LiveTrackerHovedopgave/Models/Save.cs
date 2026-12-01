@@ -22,7 +22,7 @@ public class Save
         User user2 = new User(2, "Mette");
 
         List<Save> testSaves = new List<Save>();
-        testSaves.Add(new Save(1, "Farm_123456789", user1));
+        testSaves.Add(new Save(1, "Lovegood_449681413", user1));
         testSaves.Add(new Save(2, "Hovedgaard_987654321", user1));
         testSaves.Add(new Save(3, "Solgaarden_555555555", user2));
 

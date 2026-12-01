@@ -1,7 +1,13 @@
+using LiveTrackerHovedopgave.Services.Interfaces;
+using LiveTrackerHovedopgave.Services.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddControllers(options =>
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true);
+builder.Services.AddScoped<IBundleRepository, BundleRepository>();
 
 var app = builder.Build();
 
@@ -22,5 +28,6 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+app.MapControllers();
 //Hi Mikka
 app.Run();

@@ -9,10 +9,11 @@ public class GoldenScroll
     // Aggregering: bundles hører til et rum (GoldenScroll)
     private List<Bundle> bundles = new List<Bundle>();
 
-    // Adgang til bundles, så fx en Razor Page kan vise dem
+    // get bruges af Razor Page, set bruges når JSON fra API'et læses ind
     public List<Bundle> Bundles
     {
         get { return bundles; }
+        set { bundles = value; }
     }
 
     public GoldenScroll(string roomName, int goldenScrollID)

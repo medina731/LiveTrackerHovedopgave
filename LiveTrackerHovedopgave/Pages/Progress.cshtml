@@ -1,0 +1,53 @@
+@page
+@model LiveTrackerHovedopgave.Pages.ProgressModel
+
+<h1>Bundle-fremskridt</h1>
+
+<form method="get">
+    <label for="SaveFolderName">Save:</label>
+    <select id="SaveFolderName" name="SaveFolderName">
+        @foreach (var save in Model.Saves)
+        {
+            <option value="@save.SaveFolderName" selected="@(save.SaveFolderName == Model.SaveFolderName)">
+                @save.SaveFolderName (@save.User.UserName)
+            </option>
+        }
+    </select>
+    <button type="submit">Vis</button>
+</form>
+
+@if (Model.Rooms.Count == 0)
+{
+    <p>Der er ingen bundles i databasen.</p>
+}
+
+@foreach (var room in Model.Rooms)
+{
+    <h2>@room.RoomName</h2>
+
+    @foreach (var bundle in room.Bundles)
+    {
+        <h3>@bundle.BundleName (@bundle.SlotsFilled af @bundle.Slots.Count)</h3>
+
+        <table border="1" cellpadding="6">
+            <tr>
+                <th>Slot</th>
+                <th>Item-ID</th>
+                <th>Status</th>
+            </tr>
+            @foreach (var slot in bundle.Slots)
+            {
+                <tr>
+                    <td>@slot.BundleItemSlotIndex</td>
+                    <td>@slot.BundleItemID</td>
+                    <td>@(slot.IsFilled ? "Afleveret" : "Mangler")</td>
+                </tr>
+            }
+        </table>
+    }
+}
+
+<script>
+    // Henter siden igen hvert 5. sekund, så nye afleveringer vises
+    setTimeout(function () { location.reload(); }, 5000);
+</script>
