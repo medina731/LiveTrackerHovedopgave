@@ -27,7 +27,16 @@
 
     @foreach (var bundle in room.Bundles)
     {
-        <h3>@bundle.BundleName (@bundle.SlotsFilled af @bundle.Slots.Count)</h3>
+        // Spillet markerer alle slots, når et bundle er færdigt.
+        // Ved valgfrie items kan vi derfor ikke vise, hvilke der blev afleveret.
+        bool hasChoice = bundle.SlotsRequired < bundle.Slots.Count;
+
+        <h3>@bundle.BundleName (@Math.Min(bundle.SlotsFilled, bundle.SlotsRequired) af @bundle.SlotsRequired)</h3>
+
+        if (hasChoice)
+        {
+            <p>Kræver @bundle.SlotsRequired af de @bundle.Slots.Count viste items.</p>
+        }
 
         <table border="1" cellpadding="6">
             <tr>
@@ -37,10 +46,17 @@
             </tr>
             @foreach (var slot in bundle.Slots)
             {
+                string status = slot.IsFilled ? "Afleveret" : "Mangler";
+
+                if (hasChoice && bundle.IsComplete)
+                {
+                    status = "Bundlet er færdigt";
+                }
+
                 <tr>
                     <td>@slot.BundleItemSlotIndex</td>
                     <td>@slot.BundleItemID</td>
-                    <td>@(slot.IsFilled ? "Afleveret" : "Mangler")</td>
+                    <td>@status</td>
                 </tr>
             }
         </table>
@@ -49,5 +65,5 @@
 
 <script>
     // Henter siden igen hvert 5. sekund, så nye afleveringer vises
-    setTimeout(function () { location.reload(); }, 5000);
+    setTimeout(function() { location.reload(); }, 5000);
 </script>
