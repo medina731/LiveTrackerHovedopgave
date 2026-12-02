@@ -7,6 +7,9 @@ public class Bundle
     public string BundleInternalName { get; set; } = string.Empty;
     public string BundleName { get; set; } = string.Empty;
 
+    // Antal slots der skal fyldes. Kan være færre end antallet af slots
+    public int SlotsRequired { get; set; }
+
     // Komposition: slots hører til præcis ét bundle
     private List<BundleItemSlot> slots = new List<BundleItemSlot>();
 
@@ -42,10 +45,10 @@ public class Bundle
         return count;
     }
 
-    // Returnerer true hvis alle slots er fyldt
+    // Returnerer true hvis det krævede antal slots er fyldt
     public bool GetIsComplete()
     {
-        return slots.Count > 0 && GetSlotsFilled() == slots.Count;
+        return SlotsRequired > 0 && GetSlotsFilled() >= SlotsRequired;
     }
 
     // Tilføjer en slot til bundlet
