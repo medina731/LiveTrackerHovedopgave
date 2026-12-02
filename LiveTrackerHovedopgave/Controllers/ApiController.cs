@@ -1,43 +1,48 @@
 ﻿using LiveTrackerHovedopgave.Models;
 using LiveTrackerHovedopgave.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 
 namespace LiveTrackerHovedopgave.Controllers;
 
-[Route("api/bundles")]
+// Skrevet med "Attribute" til sidst, så den ikke forveksles med klassen ApiController
+[ApiControllerAttribute]
+[Route("api/progress")]
 public class ApiController : ControllerBase
 {
-    private IBundleRepository repository;
+    private readonly IBundleRepository bundleRepository;
 
-    public ApiController(IBundleRepository repository)
+    public ApiController(IBundleRepository bundleRepository)
     {
-        this.repository = repository;
+        this.bundleRepository = bundleRepository;
     }
 
-    // Modtager fremskridt fra modden og gemmer det for den pågældende save
-    [HttpPost("{saveFolderName}")]
-    public IActionResult POST(string saveFolderName, [FromBody] List<GoldenScroll> rooms)
-    {
-        if (rooms == null)
-        {
-            return BadRequest();
-        }
-
-        bool gemt = repository.SaveProgress(saveFolderName, rooms);
-
-        if (gemt == false)
-        {
-            return NotFound();
-        }
-
-        return Ok();
-    }
-
-    // Returnerer rum, bundles og slots for en save som JSON
+    // GET api/progress/{saveFolderName}
     [HttpGet("{saveFolderName}")]
-    public IActionResult GET(string saveFolderName)
+    public ActionResult<List<GoldenScroll>> Get(string saveFolderName)
     {
-        List<GoldenScroll> rooms = repository.GetAll(saveFolderName);
-        return Ok(rooms);
+        return bundleRepository.GetAll(saveFolderName);
+    }
+
+    // POST api/progress/{saveFolderName}
+    [HttpPost("{saveFolderName}")]
+    public IActionResult Post(string saveFolderName, List<GoldenScroll> rooms)
+    {
+        try
+        {
+            bool saved = bundleRepository.SaveProgress(saveFolderName, rooms);
+
+            if (saved)
+            {
+                return Ok();
+            }
+
+            return NotFound("Saven findes ikke i databasen");
+        }
+        catch (SqlException exception) when (exception.Number == 50001)
+        {
+            // 50001 er vores egen THROW i SaveProgress (ukendt slot)
+            return BadRequest(exception.Message);
+        }
     }
 }

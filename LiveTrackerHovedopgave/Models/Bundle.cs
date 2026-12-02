@@ -10,10 +10,11 @@ public class Bundle
     // Komposition: slots hører til præcis ét bundle
     private List<BundleItemSlot> slots = new List<BundleItemSlot>();
 
-    // Skrivebeskyttet adgang, så fx en Razor Page kan vise slots
+    // get bruges af Razor Page, set bruges når JSON fra API'et læses ind
     public List<BundleItemSlot> Slots
     {
         get { return slots; }
+        set { slots = value; }
     }
 
     public bool IsComplete

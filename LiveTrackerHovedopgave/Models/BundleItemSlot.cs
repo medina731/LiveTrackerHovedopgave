@@ -2,7 +2,7 @@
 
 public class BundleItemSlot
 {
-    public int BundleItemID { get; set; }
+    public string BundleItemID { get; set; } = string.Empty;
     public int BundleItemSlotID { get; set; }
     public int BundleItemSlotIndex { get; set; }
     public bool IsFilled { get; set; }
