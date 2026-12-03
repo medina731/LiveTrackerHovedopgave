@@ -40,8 +40,8 @@
 
         <table border="1" cellpadding="6">
             <tr>
-                <th>Slot</th>
-                <th>Item-ID</th>
+                <th>Item</th>
+                <th>Antal</th>
                 <th>Status</th>
             </tr>
             @foreach (var slot in bundle.Slots)
@@ -54,8 +54,8 @@
                 }
 
                 <tr>
-                    <td>@slot.BundleItemSlotIndex</td>
-                    <td>@slot.BundleItemID</td>
+                    <td>@slot.BundleItemName</td>
+                    <td>@slot.BundleItemQuantity</td>
                     <td>@status</td>
                 </tr>
             }

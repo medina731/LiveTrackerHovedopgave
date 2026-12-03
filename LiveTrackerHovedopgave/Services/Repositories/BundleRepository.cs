@@ -23,6 +23,7 @@ public class BundleRepository : IBundleRepository
                        b.BundleID, b.BundleIndex,
                        b.InternalName AS BundleInternalName, b.Name AS BundleName, b.SlotsRequired,
                        s.BundleItemSlotID, s.BundleItemSlotIndex, s.ItemID AS BundleItemID,
+                       s.ItemName AS BundleItemName, s.Quantity AS BundleItemQuantity,
                        CAST(COALESCE(sp.IsFilled, 0) AS BIT) AS IsFilled
                 FROM GoldenScroll g
                 JOIN Bundle b ON b.GoldenScroll_GoldenScrollID = g.GoldenScrollID
@@ -83,6 +84,8 @@ public class BundleRepository : IBundleRepository
                         BundleItemSlotID = (int)reader["BundleItemSlotID"],
                         BundleItemSlotIndex = (int)reader["BundleItemSlotIndex"],
                         BundleItemID = (string)reader["BundleItemID"],
+                        BundleItemName = (string)reader["BundleItemName"],
+                        BundleItemQuantity = (int)reader["BundleItemQuantity"],
                         IsFilled = Convert.ToBoolean(reader["IsFilled"])
                     });
                 }
@@ -127,7 +130,7 @@ public class BundleRepository : IBundleRepository
                         command.CommandText = BuildSaveSql(command, rooms);
 
                         // Intet at gemme
-                        if (command.CommandText != string.Empty)
+                        if (command.CommandText.Length > 0)
                         {
                             command.ExecuteNonQuery();
                         }
@@ -147,7 +150,7 @@ public class BundleRepository : IBundleRepository
 
     // Bygger ét SQL-script for alle bundles og slots og tilføjer parametrene til kommandoen.
     // Hver bundle og slot får sit eget nummer i parameternavnet, fx @bundleIndex3 og @isFilled17.
-    // En kommando kan højst have 2100 parametre. Der bruges 5 pr. bundle og 3 pr. slot.
+    // En kommando kan højst have 2100 parametre. Der bruges 5 pr. bundle og 5 pr. slot.
     private string BuildSaveSql(SqlCommand command, List<GoldenScroll> rooms)
     {
         StringBuilder sql = new StringBuilder();
@@ -197,6 +200,8 @@ END;");
                 {
                     command.Parameters.Add("@slotIndex" + slotNumber, SqlDbType.Int).Value = slot.BundleItemSlotIndex;
                     command.Parameters.Add("@itemID" + slotNumber, SqlDbType.NVarChar, 50).Value = slot.BundleItemID ?? string.Empty;
+                    command.Parameters.Add("@itemName" + slotNumber, SqlDbType.NVarChar, 100).Value = slot.BundleItemName ?? string.Empty;
+                    command.Parameters.Add("@quantity" + slotNumber, SqlDbType.Int).Value = slot.BundleItemQuantity;
                     command.Parameters.Add("@isFilled" + slotNumber, SqlDbType.Bit).Value = slot.IsFilled;
 
                     // Opretter slotten hvis den mangler, og gemmer derefter status
@@ -210,8 +215,8 @@ BEGIN
     IF @itemID{slotNumber} = ''
         THROW 50001, 'Slotten findes ikke, og item-ID mangler', 1;
 
-    INSERT INTO BundleItemSlot (BundleItemSlotIndex, ItemID, Bundle_BundleID)
-    VALUES (@slotIndex{slotNumber}, @itemID{slotNumber}, @bundleID);
+    INSERT INTO BundleItemSlot (BundleItemSlotIndex, ItemID, ItemName, Quantity, Bundle_BundleID)
+    VALUES (@slotIndex{slotNumber}, @itemID{slotNumber}, @itemName{slotNumber}, @quantity{slotNumber}, @bundleID);
     SET @slotID = SCOPE_IDENTITY();
 END;
 
