@@ -1,0 +1,70 @@
+@page
+@using LiveTrackerHovedopgave.Models
+@model LiveTrackerHovedopgave.Pages.RoomsModel
+@{
+    ViewData["Title"] = "Bundles";
+}
+
+<link rel="stylesheet" href="~/css/rooms.css" asp-append-version="true" />
+
+<div class="rooms-layout">
+    <nav class="rooms-sidebar">
+        @foreach (GoldenScroll room in Model.Rooms)
+        {
+            <a asp-page="/Rooms"
+               asp-route-saveFolderName="@Model.SaveFolderName"
+               asp-route-roomName="@room.RoomName"
+               class="@(Model.IsSelected(room) ? "active" : "")">
+                @room.RoomName
+            </a>
+        }
+    </nav>
+
+    <section class="rooms-content">
+        @if (Model.SelectedRoom == null)
+        {
+            <p>Ingen data fundet for dette save.</p>
+        }
+        else
+        {
+            <h1>@Model.SelectedRoom.RoomName</h1>
+
+            <div class="bundle-grid">
+                @foreach (Bundle bundle in Model.SelectedRoom.Bundles)
+                {
+                    <article class="bundle-card @(bundle.IsComplete ? "complete" : "")">
+                        <h2>@bundle.BundleName</h2>
+                        <p class="bundle-progress">
+                            @bundle.GetSlotsFilled() af @bundle.SlotsRequired
+                            @if (bundle.IsComplete)
+                            {
+                                <span> - Bundlet er færdigt</span>
+                            }
+                        </p>
+
+                        <ul class="bundle-slots">
+                            @foreach (BundleItemSlot slot in bundle.Slots)
+                            {
+                                <li class="bundle-slot @(slot.IsFilled ? "filled" : "")">
+                                    <span class="slot-name">
+                                        @slot.BundleItemName
+                                        @if (slot.BundleItemQuantity > 1)
+                                        {
+                                            <span> x@(slot.BundleItemQuantity)</span>
+                                        }
+                                    </span>
+                                    <span class="slot-status">@(slot.IsFilled ? "Afleveret" : "Mangler")</span>
+                                </li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>
+
+<script>
+    // Samme idé som Progress-siden: hent nyt data hvert 5. sekund, så siden følger spillet.
+    setTimeout(function () { location.reload(); }, 5000);
+</script>

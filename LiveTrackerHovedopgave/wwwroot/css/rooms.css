@@ -1,0 +1,110 @@
+.rooms-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.rooms-sidebar {
+    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+    background: #c9d1db;
+    border-radius: 24px;
+}
+
+.rooms-sidebar a {
+    color: #000;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.4rem 0.5rem;
+    border-radius: 12px;
+}
+
+.rooms-sidebar a.active {
+    background: #fff;
+    font-weight: 600;
+}
+
+.rooms-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.bundle-card {
+    background: #c9d1db;
+    border-radius: 24px;
+    padding: 1rem 1.25rem;
+}
+
+.bundle-card.complete {
+    outline: 3px solid #2e8b57;
+}
+
+.bundle-card h2 {
+    font-size: 1.25rem;
+    text-align: center;
+    margin: 0 0 0.25rem;
+}
+
+.bundle-progress {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.bundle-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bundle-slot {
+    background: #fff;
+    border-radius: 12px;
+    padding: 0.4rem 0.6rem;
+    min-width: 5rem;
+    text-align: center;
+}
+
+.bundle-slot.filled {
+    background: #d6f0dc;
+}
+
+.slot-name,
+.slot-status {
+    display: block;
+}
+
+.slot-status {
+    font-size: 0.8rem;
+}
+
+@media (max-width: 800px) {
+    .rooms-layout {
+        flex-direction: column;
+    }
+
+    .rooms-sidebar {
+        flex: none;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .bundle-grid {
+        grid-template-columns: 1fr;
+    }
+}
