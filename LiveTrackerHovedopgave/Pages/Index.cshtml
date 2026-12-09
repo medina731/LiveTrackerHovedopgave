@@ -2,9 +2,37 @@
 @model IndexModel
 @{
     ViewData["Title"] = "Home page";
+    ViewData["BodyClass"] = "forside";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<aside class="sidebar">
+    <img class="Player-ikon" src="~/Asset_SDV/Player1.png" alt="Player" />
+    <h2>Saves</h2>
+    <ul>
+        @foreach (var save in Model.Saves)
+        {
+            <li>@save.SaveFolderName</li>
+        }
+    </ul>
+    <h2>GoldenScrolls</h2>
+    <ul>
+        @foreach (var room in Model.Rooms)
+        {
+            <li>
+                <a asp-page="/Rooms" asp-route-RoomName="@room.RoomName">@room.RoomName</a>
+            </li>
+        }
+    </ul>
+</aside>
+
+<section class="scroll-grid">
+    @foreach (var room in Model.Rooms)
+    {
+        string cssClass = room.RoomName.ToLower().Replace(" ", "-");
+
+        <a class="scroll-kort @cssClass" asp-page="/Rooms" asp-route-RoomName="@room.RoomName">
+            <img src="~/Asset_SDV/Golden_Scroll.png" alt="@room.RoomName" />
+            <span>@room.RoomName</span>
+        </a>
+    }
+</section>

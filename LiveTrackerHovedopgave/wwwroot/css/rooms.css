@@ -108,3 +108,10 @@
         grid-template-columns: 1fr;
     }
 }
+
+body.forside .scroll-kort:nth-child(1) { border-color: gold; }
+body.forside .scroll-kort:nth-child(2) { border-color: orange; }
+body.forside .scroll-kort:nth-child(3) { border-color: limegreen; }
+body.forside .scroll-kort:nth-child(4) { border-color: dodgerblue; }
+body.forside .scroll-kort:nth-child(5) { border-color: tomato; }
+body.forside .scroll-kort:nth-child(6) { border-color: mediumpurple; }
