@@ -1,5 +1,4 @@
-﻿
-@page
+﻿@page
 @model IndexModel
 @{
     ViewData["Title"] = "Home page";
@@ -9,29 +8,34 @@
 
 <aside class="sidebar">
     <img class="Player-ikon" src="~/Asset_SDV/Player1.png" alt="Player" />
+
     <h2>Saves</h2>
-    <ul>
-        @foreach (var save in Model.Saves)
-        {
-            <li>@save.SaveFolderName</li>
-        }
-    </ul>
+    <form method="get">
+        <select name="SaveFolderName" onchange="this.form.submit()">
+            @foreach (var save in Model.Saves)
+            {
+                <option value="@save.SaveFolderName" selected="@(save.SaveFolderName == Model.SaveFolderName)">
+                    @save.SaveFolderName
+                </option>
+            }
+        </select>
+    </form>
+
     <h2>GoldenScrolls</h2>
     <ul>
         @foreach (var room in Model.Rooms)
         {
             <li>
-                <a asp-page="/Rooms" asp-route-RoomName="@room.RoomName">@room.RoomName</a>
+                <a asp-page="/Detail" asp-route-RoomName="@room.RoomName" asp-route-SaveFolderName="@Model.SaveFolderName">@room.RoomName</a>
             </li>
         }
     </ul>
-  
-    <h2><a asp-page="/Detail">Bundles</a></h2>
+
+    <h2><a asp-page="/Detail" asp-route-SaveFolderName="@Model.SaveFolderName">Bundles</a></h2>
 
     <div class="hobby-note">
         Hobby project. Not affiliated with ConcernedApe. Stardew Valley and its assets are &copy; ConcernedApe LLC.
     </div>
-    
 </aside>
 
 <div class="front-content">
@@ -42,7 +46,7 @@
         {
             string cssClass = room.RoomName.ToLower().Replace(" ", "-");
 
-            <a class="scroll-kort @cssClass" asp-page="/Detail" asp-route-RoomName="@room.RoomName">
+            <a class="scroll-kort @cssClass" asp-page="/Detail" asp-route-RoomName="@room.RoomName" asp-route-SaveFolderName="@Model.SaveFolderName">
                 <img src="~/Asset_SDV/Golden_Scroll.png" alt="@room.RoomName" />
                 <span>@room.RoomName</span>
             </a>

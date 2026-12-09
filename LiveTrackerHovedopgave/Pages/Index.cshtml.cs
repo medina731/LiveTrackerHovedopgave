@@ -1,5 +1,6 @@
 using LiveTrackerHovedopgave.Models;
 using LiveTrackerHovedopgave.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LiveTrackerHovedopgave.Pages
@@ -7,6 +8,9 @@ namespace LiveTrackerHovedopgave.Pages
     public class IndexModel : PageModel
     {
         private readonly IBundleRepository _repository;
+
+        [BindProperty(SupportsGet = true)]
+        public string SaveFolderName { get; set; } = "Lovegood_449681413";
 
         private static readonly List<string> GoldenScrollNavne = new List<string>
         {
@@ -24,7 +28,7 @@ namespace LiveTrackerHovedopgave.Pages
         public void OnGet()
         {
             Saves = Save.GetAll();
-            List<GoldenScroll> alleRum = _repository.GetAll("Lovegood_449681413");
+            List<GoldenScroll> alleRum = _repository.GetAll(SaveFolderName);
             Rooms = alleRum.Where(r => GoldenScrollNavne.Contains(r.RoomName)).ToList();
         }
     }
