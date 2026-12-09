@@ -4,6 +4,7 @@
 @{
     ViewData["Title"] = "Home page";
     ViewData["BodyClass"] = "forside";
+    ViewData["HideNavigation"] = true;
 }
 
 <aside class="sidebar">
@@ -27,18 +28,24 @@
   
     <h2><a asp-page="/Detail">Bundles</a></h2>
 
+    <div class="hobby-note">
+        Hobby project. Not affiliated with ConcernedApe. Stardew Valley and its assets are &copy; ConcernedApe LLC.
+    </div>
     
 </aside>
 
+<div class="front-content">
+    <img class="site-logo" src="~/Asset_SDV/StardewValley_Logo.png" alt="Stardew Valley" />
 
-<section class="scroll-grid">
-    @foreach (var room in Model.Rooms)
-    {
-        string cssClass = room.RoomName.ToLower().Replace(" ", "-");
+    <section class="scroll-grid">
+        @foreach (var room in Model.Rooms)
+        {
+            string cssClass = room.RoomName.ToLower().Replace(" ", "-");
 
-        <a class="scroll-kort @cssClass" asp-page="/Rooms" asp-route-RoomName="@room.RoomName">
-            <img src="~/Asset_SDV/Golden_Scroll.png" alt="@room.RoomName" />
-            <span>@room.RoomName</span>
-        </a>
-    }
-</section>
+            <a class="scroll-kort @cssClass" asp-page="/Detail" asp-route-RoomName="@room.RoomName">
+                <img src="~/Asset_SDV/Golden_Scroll.png" alt="@room.RoomName" />
+                <span>@room.RoomName</span>
+            </a>
+        }
+    </section>
+</div>
