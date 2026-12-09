@@ -11,7 +11,7 @@
    "fixed" lader billedet blive stående, mens man scroller. detail.css bliver kun
    indlæst på detaljesiden, så forsiden bliver ikke påvirket. */
 body {
-    background: #8ec9ed url("../Asset_SDV/PC%20_%20Computer_Stardew_Valley_Miscellaneous_Panorama.png") center bottom / cover no-repeat fixed;
+    background: #8ec9ed url("../Asset_SDV/Baggrund.png") center bottom / cover no-repeat fixed;
     image-rendering: pixelated;
 }
 
