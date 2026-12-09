@@ -22,6 +22,9 @@ namespace LiveTrackerHovedopgave.Pages
 
         public GoldenScroll? SelectedRoom { get; private set; }
 
+        // Alle hardcodede saves, grupperet på brugerens navn til dropdown-menuen.
+        public Dictionary<string, List<Save>> SavesByUser { get; private set; } = new Dictionary<string, List<Save>>();
+
         public DetailModel(IBundleRepository bundleRepository, IWebHostEnvironment environment)
         {
             _bundleRepository = bundleRepository;
@@ -30,8 +33,29 @@ namespace LiveTrackerHovedopgave.Pages
 
         public void OnGet()
         {
+            SavesByUser = GroupSavesByUser(Save.GetAll());
             Rooms = _bundleRepository.GetAll(SaveFolderName);
             SelectedRoom = FindSelectedRoom();
+        }
+
+        public bool IsSelectedSave(Save save)
+        {
+            return save.SaveFolderName == SaveFolderName;
+        }
+
+        private static Dictionary<string, List<Save>> GroupSavesByUser(List<Save> saves)
+        {
+            Dictionary<string, List<Save>> grouped = new Dictionary<string, List<Save>>();
+            foreach (Save save in saves)
+            {
+                string userName = save.User.UserName;
+                if (grouped.ContainsKey(userName) == false)
+                {
+                    grouped.Add(userName, new List<Save>());
+                }
+                grouped[userName].Add(save);
+            }
+            return grouped;
         }
 
         public bool IsSelected(GoldenScroll room)
