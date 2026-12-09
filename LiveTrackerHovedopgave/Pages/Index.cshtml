@@ -1,4 +1,5 @@
-﻿@page
+﻿
+@page
 @model IndexModel
 @{
     ViewData["Title"] = "Home page";
@@ -23,7 +24,12 @@
             </li>
         }
     </ul>
+  
+    <h2><a asp-page="/Detail">Bundles</a></h2>
+
+    
 </aside>
+
 
 <section class="scroll-grid">
     @foreach (var room in Model.Rooms)
