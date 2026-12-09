@@ -1,0 +1,130 @@
+@page
+@using LiveTrackerHovedopgave.Models
+@model LiveTrackerHovedopgave.Pages.DetailModel
+@{
+    ViewData["Title"] = "Bundles";
+    ViewData["HideNavigation"] = true;
+}
+
+<link rel="stylesheet" href="~/css/detail.css" asp-append-version="true" />
+
+<div class="detail-page">
+    <aside class="detail-sidebar">
+        <a asp-page="/Index" class="back-link">Back to overview</a>
+
+        <h2>Saves</h2>
+        <ul class="save-list">
+            <li>@Model.SaveFolderName</li>
+        </ul>
+
+        <h2>Rooms</h2>
+        <nav class="room-list">
+            @foreach (GoldenScroll room in Model.Rooms)
+            {
+                <a asp-page="/Detail"
+                   asp-route-saveFolderName="@Model.SaveFolderName"
+                   asp-route-roomName="@room.RoomName"
+                   class="room-link @(Model.IsSelected(room) ? "active" : "")">
+                    @room.RoomName
+                </a>
+            }
+        </nav>
+    </aside>
+
+    <section class="detail-main">
+        <p id="connection-warning" class="connection-warning" hidden>
+            Could not load new data right now. Trying again shortly.
+        </p>
+
+        <div id="bundle-list">
+            @if (Model.SelectedRoom == null)
+            {
+                <p class="empty-message">No data found for this save.</p>
+            }
+            else
+            {
+                foreach (Bundle bundle in Model.SelectedRoom.Bundles)
+                {
+                    <article class="bundle-card @(bundle.IsComplete ? "complete" : "")">
+                        <header class="bundle-header">
+                            <h2>@bundle.BundleName</h2>
+                            <span class="bundle-count">
+                                @bundle.GetSlotsFilled() / @bundle.SlotsRequired
+                                @if (bundle.IsComplete)
+                                {
+                                    <span> - Complete</span>
+                                }
+                            </span>
+                        </header>
+
+                        <div class="bundle-body">
+                            @if (bundle.Slots.Count > bundle.SlotsRequired)
+                            {
+                                <p class="bundle-hint">Deliver @bundle.SlotsRequired of @bundle.Slots.Count items</p>
+                            }
+
+                            <ul class="slot-list">
+                                @foreach (BundleItemSlot slot in bundle.Slots)
+                                {
+                                    string? imageUrl = Model.GetItemImageUrl(bundle, slot);
+
+                                    <li class="slot @(slot.IsFilled ? "filled" : "missing")">
+                                        <span class="slot-box" aria-hidden="true"></span>
+                                        <span class="slot-icon" aria-hidden="true">
+                                            @if (imageUrl != null)
+                                            {
+                                                <img src="@Url.Content(imageUrl)" alt="" loading="lazy" />
+                                            }
+                                        </span>
+                                        <span class="slot-text">
+                                            <span class="slot-name">
+                                                @slot.BundleItemName
+                                                @if (slot.BundleItemQuantity > 1)
+                                                {
+                                                    <span class="slot-quantity">x@(slot.BundleItemQuantity)</span>
+                                                }
+                                            </span>
+                                            <span class="slot-status">@(slot.IsFilled ? "Delivered" : "Missing")</span>
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </article>
+                }
+            }
+        </div>
+    </section>
+</div>
+
+<script>
+    // Samme idé som Progress-siden (hent nyt data hvert 5. sekund), men vi bytter kun
+    // bundle-listen ud i stedet for at genindlæse hele siden. Så blinker siden ikke,
+    // og scroll-positionen bevares.
+    (function () {
+        var list = document.getElementById("bundle-list");
+        var warning = document.getElementById("connection-warning");
+
+        function refresh() {
+            fetch(window.location.href, { cache: "no-store" })
+                .then(function (response) {
+                    if (response.ok) {
+                        return response.text();
+                    }
+                    throw new Error("Server responded " + response.status);
+                })
+                .then(function (html) {
+                    var fresh = new DOMParser().parseFromString(html, "text/html").getElementById("bundle-list");
+                    if (fresh) {
+                        list.innerHTML = fresh.innerHTML;
+                    }
+                    warning.hidden = true;
+                })
+                .catch(function () {
+                    warning.hidden = false;
+                });
+        }
+
+        setInterval(refresh, 5000);
+    })();
+</script>

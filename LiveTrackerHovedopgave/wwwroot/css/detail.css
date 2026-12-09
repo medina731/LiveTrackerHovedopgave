@@ -1,0 +1,254 @@
+/* Detaljesiden. Farverne er taget fra mockuppen (Detaljer.png). */
+
+/* Spillets egen skrifttype fra den fælles Asset-mappe. Den har kun én vægt og ingen æ, ø og å. */
+@font-face {
+    font-family: "Stardew Valley";
+    src: url("../Asset_SDV/Stardew_Valley.otf") format("opentype");
+    font-display: swap;
+}
+
+/* Baggrund: panoramaet fra Asset_SDV. Filnavnet har mellemrum, så de er skrevet som %20.
+   "fixed" lader billedet blive stående, mens man scroller. detail.css bliver kun
+   indlæst på detaljesiden, så forsiden bliver ikke påvirket. */
+body {
+    background: #8ec9ed url("../Asset_SDV/Baggrund.png") center bottom / cover no-repeat fixed;
+    image-rendering: pixelated;
+}
+
+.detail-page {
+    font-family: "Stardew Valley", system-ui, sans-serif;
+    font-size: 1.15rem;
+    font-synthesis: none;
+    --sky: #8ec9ed;
+    --card: #c8d1d9;
+    --header-green: #069f07;
+    --panel: #d0f3fd;
+    --slot-orange: #f4ac45;
+    --done-green: #1f8a2b;
+
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem 0;
+}
+
+/* ---------- Sidebar (træramme fra spillet) ---------- */
+.detail-sidebar {
+    flex: 0 0 240px;
+    box-sizing: border-box;
+    min-height: 420px;
+    padding: 0.5rem 0.75rem 1.5rem;
+    border-style: solid;
+    border-width: 24px;
+    border-image: url("../Asset_SDV/Sidebar_1_Rettet_farve.png") 33 fill / 24px stretch;
+    image-rendering: pixelated;
+    background: transparent;
+    color: #3b2208;
+}
+
+.detail-sidebar h2 {
+    font-size: 1.6rem;
+    margin: 1.25rem 0 0.4rem;
+}
+
+.save-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.back-link,
+.room-link {
+    display: block;
+    color: #3b2208;
+    text-decoration: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+}
+
+.back-link {
+}
+
+.back-link:hover,
+.room-link:hover {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.room-link.active {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Bundle-kort ---------- */
+.detail-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.bundle-card {
+    background: var(--card);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.18);
+}
+
+.bundle-card.complete {
+    outline: 3px solid var(--done-green);
+}
+
+.bundle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: var(--header-green);
+    color: #fff;
+    padding: 0.35rem 0.9rem;
+    max-width: 640px;
+}
+
+.bundle-header h2 {
+    margin: 0;
+    font-size: 1.9rem;
+}
+
+.bundle-count {
+    white-space: nowrap;
+}
+
+.bundle-body {
+    margin: 0.75rem;
+    padding: 0.9rem 1rem 1rem;
+    background: var(--panel);
+    border-radius: 28px;
+}
+
+.bundle-hint {
+    margin: 0 0 0.6rem;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* ---------- Slots: checkbox + ikon + navn ---------- */
+.slot-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.slot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.slot-box {
+    position: relative;
+    flex: 0 0 45px;
+    width: 45px;
+    height: 45px;
+    background: url("../Asset_SDV/Checkbox.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+}
+
+/* Flueben fra Asset_SDV/Checkmark.png (16x16, vist i 2x så pixlerne forbliver skarpe). */
+.slot.filled .slot-box::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    transform: translate(-50%, -50%);
+    background: url("../Asset_SDV/Checkmark.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+}
+
+.slot-icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Maskiner er 48x96 og Vault-billeder er 136x136, så billedet skaleres ind i feltet. */
+.slot-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.slot-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.slot-name {
+    font-size: 1.4rem;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.slot-quantity {
+    margin-left: 0.25rem;
+}
+
+.slot-status {
+    font-size: 1.05rem;
+    color: #5a6670;
+}
+
+.slot.filled .slot-status {
+    color: var(--done-green);
+}
+
+.slot.missing .slot-icon img {
+    opacity: 0.9;
+}
+
+/* ---------- Fejl og tomme tilstande ---------- */
+.connection-warning {
+    background: #fff3cd;
+    border: 1px solid #e0c36a;
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.empty-message {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+}
+
+/* ---------- Mobil og tablet ---------- */
+@media (max-width: 800px) {
+    .detail-page {
+        flex-direction: column;
+    }
+
+    .detail-sidebar {
+        flex: none;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .room-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .bundle-header {
+        max-width: none;
+    }
+
+    .slot-list {
+        grid-template-columns: 1fr;
+    }
+}
