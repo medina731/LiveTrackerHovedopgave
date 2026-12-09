@@ -1,3 +1,9 @@
+
+@font-face {
+    font-family: "Stardew Valley";
+    src: url("../Asset_SDV/Stardew_Valley.otf") format("opentype");
+    font-display: swap;
+}
 /* ---------- Template defaults ---------- */
 
 html {
@@ -64,6 +70,8 @@ body.forside {
     /* ---------- Front page: sidebar ---------- */
 
     body.forside .sidebar {
+        font-size: 1.2rem;
+        font-family: "Stardew Valley", sans-serif;
         position: absolute;
         top: 0;
         left: 0;
@@ -109,7 +117,8 @@ body.forside {
     }
 
     body.forside .scroll-kort {
-        --room-color: transparent; 
+        font-family: "Stardew Valley", sans-serif;
+        --room-color: transparent;
         height: 150px;
         display: flex;
         flex-direction: column;
