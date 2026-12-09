@@ -29,3 +29,109 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+body.forside {
+    background-image: url('../Asset_SDV/Baggrund.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+ body.forside .navbar {
+      background-color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+ body.forside .sidebar {
+    position: fixed;
+    top: 100px; 
+    left: 0;
+    width: 300px;
+    height: calc(100vh - 120px);
+    background-image: url('../Asset_SDV/Sidebar_1_Rettet_farve.png');
+    background-size: 100% 100%; 
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    padding: 2rem;
+  }
+
+body.forside .scroll-kort {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    background-image: url('../Asset_SDV/Bundle_Baggrund.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    border: 3px solid transparent;
+}
+
+body.forside .scroll-kort img {
+    width: 96px;
+    image-rendering: pixelated;
+}
+
+body.forside .Player-ikon {
+    width: 100px;
+    height: 100px;
+    image-rendering: pixelated;
+}
+
+body.forside .scroll-grid {
+    margin-left: 220px; /* plads til sidebaren */
+    margin-top: 20vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 på række */
+    gap: 2rem;
+}
+
+body.forside .sidebar a {
+    color: black;
+    text-decoration: none;
+}
+
+body.forside .scroll-kort.pantry {
+    border-color: orange;
+}
+
+body.forside .scroll-kort.crafts-room {
+    border-color: limegreen;
+}
+
+body.forside .scroll-kort.fish-tank {
+    border-color: dodgerblue;
+}
+
+body.forside .scroll-kort.boiler-room {
+    border-color: tomato;
+}
+
+body.forside .scroll-kort.vault {
+    border-color: gold;
+}
+
+body.forside .scroll-kort.bulletin-board {
+    border-color: mediumpurple;
+}
+
+body.forside .scroll-kort {
+    --room-color: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    background-image: url('../Asset_SDV/Bundle_Baggrund.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    border: 3px solid var(--room-color);
+    box-shadow: inset 0 0 24px 6px var(--room-color);
+}
