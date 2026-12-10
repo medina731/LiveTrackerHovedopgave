@@ -10,7 +10,7 @@ namespace LiveTrackerHovedopgave.Pages
         private readonly IBundleRepository _repository;
 
         [BindProperty(SupportsGet = true)]
-        public string SaveFolderName { get; set; } = "Lovegood_449681413";
+        public string SaveFolderName { get; set; } = "SQL_456489686";
 
         private static readonly List<string> GoldenScrollNavne = new List<string>
         {

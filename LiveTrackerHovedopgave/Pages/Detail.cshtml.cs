@@ -18,7 +18,7 @@ namespace LiveTrackerHovedopgave.Pages
         private static readonly HashSet<string> _reportedMissingIcons = new HashSet<string>();
 
         [BindProperty(SupportsGet = true)]
-        public string SaveFolderName { get; set; } = "Lovegood_449681413";
+        public string SaveFolderName { get; set; } = "SQL_456489686";
 
         [BindProperty(SupportsGet = true)]
         public string? RoomName { get; set; }
