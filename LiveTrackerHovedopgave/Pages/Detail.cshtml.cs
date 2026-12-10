@@ -4,6 +4,7 @@ using LiveTrackerHovedopgave.Services.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Logging;
 
 namespace LiveTrackerHovedopgave.Pages
 {
@@ -11,6 +12,10 @@ namespace LiveTrackerHovedopgave.Pages
     {
         private readonly IBundleRepository _bundleRepository;
         private readonly IWebHostEnvironment _environment;
+        private readonly ILogger<DetailModel> _logger;
+
+        // Items vi allerede har skrevet en advarsel om, så loggen ikke fyldes op hver 5. sekund.
+        private static readonly HashSet<string> _reportedMissingIcons = new HashSet<string>();
 
         [BindProperty(SupportsGet = true)]
         public string SaveFolderName { get; set; } = "Lovegood_449681413";
@@ -25,22 +30,63 @@ namespace LiveTrackerHovedopgave.Pages
         // Alle hardcodede saves, grupperet på brugerens navn til dropdown-menuen.
         public Dictionary<string, List<Save>> SavesByUser { get; private set; } = new Dictionary<string, List<Save>>();
 
-        public DetailModel(IBundleRepository bundleRepository, IWebHostEnvironment environment)
+        public DetailModel(IBundleRepository bundleRepository, IWebHostEnvironment environment, ILogger<DetailModel> logger)
         {
             _bundleRepository = bundleRepository;
             _environment = environment;
+            _logger = logger;
         }
 
         public void OnGet()
         {
             SavesByUser = GroupSavesByUser(Save.GetAll());
-            Rooms = _bundleRepository.GetAll(SaveFolderName);
+            Rooms = RemoveHiddenRooms(_bundleRepository.GetAll(SaveFolderName));
             SelectedRoom = FindSelectedRoom();
+        }
+
+        // Rum der ikke skal vises på siden (hverken i sidebaren eller som valgt rum). Tilføj flere navne her, hvis der kommer flere.
+        private static readonly string[] HiddenRoomNames = { "Abandoned Joja Mart" };
+
+        private static List<GoldenScroll> RemoveHiddenRooms(List<GoldenScroll> rooms)
+        {
+            List<GoldenScroll> visibleRooms = new List<GoldenScroll>();
+            foreach (GoldenScroll room in rooms)
+            {
+                if (IsHiddenRoom(room.RoomName) == false)
+                {
+                    visibleRooms.Add(room);
+                }
+            }
+            return visibleRooms;
+        }
+
+        // Sammenligner uden at tage hensyn til store/små bogstaver og mellemrum, så "Abandoned JojaMart" også bliver skjult.
+        private static bool IsHiddenRoom(string roomName)
+        {
+            string key = NormalizeName(roomName);
+            foreach (string hiddenName in HiddenRoomNames)
+            {
+                if (NormalizeName(hiddenName) == key)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public bool IsSelectedSave(Save save)
         {
             return save.SaveFolderName == SaveFolderName;
+        }
+
+        // Hvor mange procent (0 til 100) af de krævede slots der er afleveret. Bruges til at farve progress-boksen.
+        public int GetProgressPercent(Bundle bundle)
+        {
+            if (bundle.IsComplete)
+            {
+                return 100;
+            }
+            return bundle.GetSlotsFilled() * 100 / bundle.SlotsRequired;
         }
 
         private static Dictionary<string, List<Save>> GroupSavesByUser(List<Save> saves)
@@ -70,11 +116,12 @@ namespace LiveTrackerHovedopgave.Pages
         // Returnerer en sti til ikonet for en slot (til Url.Content), eller null hvis vi ikke har et billede.
         public string? GetItemImageUrl(Bundle bundle, BundleItemSlot slot)
         {
-            string key = NormalizeName(slot.BundleItemName);
+            string normalizedName = NormalizeName(slot.BundleItemName);
+            string key = ApplyImageAlias(normalizedName);
 
             // Nogle bundles har to slots med samme item (fx Large Egg). Den anden slot bruger
             // filen "Large_Egg (1).png", hvis den findes, ellers falder vi tilbage til "Large_Egg.png".
-            int occurrence = CountEarlierSlotsWithSameName(bundle, slot, key);
+            int occurrence = CountEarlierSlotsWithSameName(bundle, slot, normalizedName);
             if (occurrence > 0)
             {
                 string? variant = FindImage(key + occurrence);
@@ -91,7 +138,25 @@ namespace LiveTrackerHovedopgave.Pages
             }
 
             // Vault-bundles hedder fx 2500_Bundle.png, og beløbet er antallet i slotten.
-            return FindImage(slot.BundleItemQuantity + "bundle");
+            string? vaultImage = FindImage(slot.BundleItemQuantity + "bundle");
+            if (vaultImage == null)
+            {
+                ReportMissingIcon(slot.BundleItemName);
+            }
+            return vaultImage;
+        }
+
+        // Skriver én advarsel pr. item uden ikon i Visual Studios Output-vindue, så vi kan se præcis hvilke der mangler.
+        private void ReportMissingIcon(string? itemName)
+        {
+            string name = itemName ?? "(no name)";
+            lock (_reportedMissingIcons)
+            {
+                if (_reportedMissingIcons.Add(name))
+                {
+                    _logger.LogWarning("No icon found in Asset_SDV for item '{ItemName}'", name);
+                }
+            }
         }
 
         private GoldenScroll? FindSelectedRoom()
@@ -109,6 +174,23 @@ namespace LiveTrackerHovedopgave.Pages
                 return Rooms[0];
             }
             return null;
+        }
+
+        // Nogle items hedder noget andet i spillet end i filnavnet. Spillet kalder fx Large Goat Milk for
+        // "L. Goat Milk", men filen hedder Large_Goat_Milk.png. Navnet på siden bliver stående, som det er i spillet.
+        // Nøglen er navnet uden mellemrum og tegn, og værdien er filnavnet på samme måde.
+        private static readonly Dictionary<string, string> ImageAliases = new Dictionary<string, string>
+        {
+            { "lgoatmilk", "largegoatmilk" }
+        };
+
+        private static string ApplyImageAlias(string key)
+        {
+            if (ImageAliases.TryGetValue(key, out string? aliasedKey))
+            {
+                return aliasedKey;
+            }
+            return key;
         }
 
         private string? FindImage(string key)

@@ -7,9 +7,8 @@
     font-display: swap;
 }
 
-/* Baggrund: panoramaet fra Asset_SDV. Filnavnet har mellemrum, så de er skrevet som %20.
-   "fixed" lader billedet blive stående, mens man scroller. detail.css bliver kun
-   indlæst på detaljesiden, så forsiden bliver ikke påvirket. */
+/* Baggrund: Baggrund.png fra Asset_SDV. "fixed" lader billedet blive stående, mens man scroller.
+   detail.css bliver kun indlæst på detaljesiden, så forsiden bliver ikke påvirket. */
 body {
     background: #8ec9ed url("../Asset_SDV/Baggrund.png") center bottom / cover no-repeat fixed;
     image-rendering: pixelated;
@@ -22,10 +21,11 @@ body {
     --sky: #8ec9ed;
     --card: #c8d1d9;
     --header-green: #069f07;
+    --header-grey: #7d8793;
+    --blur: 2px;
     --panel: #d0f3fd;
     --slot-orange: #f4ac45;
     --done-green: #1f8a2b;
-
     display: flex;
     gap: 1.5rem;
     align-items: flex-start;
@@ -46,10 +46,10 @@ body {
     color: #3b2208;
 }
 
-.detail-sidebar h2 {
-    font-size: 1.6rem;
-    margin: 1.25rem 0 0.4rem;
-}
+    .detail-sidebar h2 {
+        font-size: 1.6rem;
+        margin: 1.25rem 0 0.4rem;
+    }
 
 .save-list {
     margin: 0;
@@ -69,10 +69,10 @@ body {
 .back-link {
 }
 
-.back-link:hover,
-.room-link:hover {
-    background: rgba(255, 255, 255, 0.45);
-}
+    .back-link:hover,
+    .room-link:hover {
+        background: rgba(255, 255, 255, 0.45);
+    }
 
 .room-link.active {
     background: rgba(255, 255, 255, 0.7);
@@ -85,37 +85,41 @@ body {
 }
 
 .bundle-card {
-    background: var(--card);
     margin-bottom: 1.5rem;
-    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.18);
 }
 
-.bundle-card.complete {
-    outline: 3px solid var(--done-green);
-}
+    /* Færdige bundles får en grøn kant om selve bundle-boksen. */
+    .bundle-card.complete .bundle-body {
+        outline: 3px solid var(--done-green);
+    }
 
 .bundle-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    background: var(--header-green);
+    /* Grå boks, der fyldes grønt fra venstre i takt med at items afleveres (--progress sættes i Detail.cshtml). */
+    background: linear-gradient(to right, var(--header-green) var(--progress, 0%), var(--header-grey) var(--progress, 0%));
     color: #fff;
-    padding: 0.35rem 0.9rem;
-    max-width: 640px;
+    padding: 0.35rem 1.5rem;
+    border-radius: 28px;
+    box-sizing: border-box;
+    /* Samme bredde som bundle-boksen nedenunder. Navnet står yderst til venstre og tælleren yderst til højre. */
+    width: 100%;
+    margin: 0 0 0.6rem;
 }
 
-.bundle-header h2 {
-    margin: 0;
-    font-size: 1.9rem;
-}
+    .bundle-header h2 {
+        margin: 0;
+        font-size: 1.9rem;
+    }
 
 .bundle-count {
     white-space: nowrap;
 }
 
 .bundle-body {
-    margin: 0.75rem;
+    margin: 0;
     padding: 0.9rem 1rem 1rem;
     background: var(--panel);
     border-radius: 28px;
@@ -174,13 +178,13 @@ body {
     justify-content: center;
 }
 
-/* Maskiner er 48x96 og Vault-billeder er 136x136, så billedet skaleres ind i feltet. */
-.slot-icon img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    image-rendering: pixelated;
-}
+    /* Maskiner er 48x96 og Vault-billeder er 136x136, så billedet skaleres ind i feltet. */
+    .slot-icon img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        image-rendering: pixelated;
+    }
 
 .slot-text {
     display: flex;
@@ -244,11 +248,45 @@ body {
         gap: 0.25rem;
     }
 
-    .bundle-header {
-        max-width: none;
-    }
-
     .slot-list {
         grid-template-columns: 1fr;
     }
+}
+
+/* ---------- Dropdown til valg af save ---------- */
+.save-picker select {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 1.05rem;
+    color: #3b2208;
+    background: #fff7e0;
+    border: 3px solid #8b4a14;
+    border-radius: 6px;
+    padding: 0.25rem 0.4rem;
+}
+
+.save-picker button {
+    margin-top: 0.4rem;
+    font: inherit;
+}
+
+/* ---------- Afleverede items er slørede. Checkbox og status forbliver skarpe. ---------- */
+.slot.filled .slot-icon,
+.slot.filled .slot-name {
+    filter: blur(var(--blur));
+}
+
+/* ---------- Items uden ikon i Asset_SDV: tom ramme med et spørgsmålstegn, så rækken ikke ser ødelagt ud. ---------- */
+.icon-missing {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 3px dashed #8b4a14;
+    border-radius: 8px;
+    color: #8b4a14;
+    font-size: 1.5rem;
 }
