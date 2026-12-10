@@ -10,13 +10,16 @@
     <img class="Player-ikon" src="~/Asset_SDV/Player1.png" alt="Player" />
 
     <h2>Saves</h2>
-    <form method="get">
-        <select name="SaveFolderName" onchange="this.form.submit()">
-            @foreach (var save in Model.Saves)
+    <form method="get" asp-page="/Index">
+        <select name="SaveFolderName" aria-label="Choose save" onchange="this.form.submit()">
+            @foreach (var group in Model.SavesByUser)
             {
-                <option value="@save.SaveFolderName" selected="@(save.SaveFolderName == Model.SaveFolderName)">
-                    @save.SaveFolderName
-                </option>
+                <optgroup label="@group.Key">
+                    @foreach (var save in group.Value)
+                    {
+                        <option value="@save.SaveFolderName" selected="@(save.SaveFolderName == Model.SaveFolderName)">@save.SaveFolderName</option>
+                    }
+                </optgroup>
             }
         </select>
     </form>

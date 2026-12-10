@@ -143,17 +143,14 @@ body.forside {
 
     body.forside .sidebar select {
         width: 100%;
-        padding: 0.3rem;
-        font-family: inherit;
-        font-size: inherit;
-        color: black;
-        background-color: rgba(255, 255, 255, 0.4);
-        border: 2px solid #8b4513;
-        cursor: pointer;
-    }
-    body.forside .sidebar select option {
-        background-color: #ffc87c; 
-        color: black;
+        box-sizing: border-box;
+        font: inherit;
+        font-size: 1.05rem;
+        color: #3b2208;
+        background: #fff7e0;
+        border: 3px solid #8b4a14;
+        border-radius: 6px;
+        padding: 0.25rem 0.4rem;
     }
 
     body.forside .scroll-kort img {
