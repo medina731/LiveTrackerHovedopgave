@@ -48,7 +48,9 @@
         @foreach (var room in Model.Rooms)
         {
             string cssClass = room.RoomName.ToLower().Replace(" ", "-");
-
+           @*  bool isComplete = room.Bundles.Count > 0 && room.Bundles.All(b => b.IsComplete);
+            string completeClass = isComplete ? "complete" : "";
+ *@
             <a class="scroll-kort @cssClass" asp-page="/Detail" asp-route-RoomName="@room.RoomName" asp-route-SaveFolderName="@Model.SaveFolderName">
                 <img src="~/Asset_SDV/Golden_Scroll.png" alt="@room.RoomName" />
                 <span>@room.RoomName</span>
