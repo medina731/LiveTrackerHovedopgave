@@ -13,9 +13,21 @@
         <a asp-page="/Index" class="back-link">Back to overview</a>
 
         <h2>Saves</h2>
-        <ul class="save-list">
-            <li>@Model.SaveFolderName</li>
-        </ul>
+        <form method="get" asp-page="/Detail" class="save-picker">
+            <input type="hidden" name="roomName" value="@Model.SelectedRoom?.RoomName" />
+            <select name="saveFolderName" aria-label="Choose save" onchange="this.form.submit()">
+                @foreach (KeyValuePair<string, List<Save>> group in Model.SavesByUser)
+                {
+                    <optgroup label="@group.Key">
+                        @foreach (Save save in group.Value)
+                        {
+                            <option value="@save.SaveFolderName" selected="@Model.IsSelectedSave(save)">@save.SaveFolderName</option>
+                        }
+                    </optgroup>
+                }
+            </select>
+            <noscript><button type="submit">Go</button></noscript>
+        </form>
 
         <h2>Rooms</h2>
         <nav class="room-list">
@@ -46,7 +58,7 @@
                 foreach (Bundle bundle in Model.SelectedRoom.Bundles)
                 {
                     <article class="bundle-card @(bundle.IsComplete ? "complete" : "")">
-                        <header class="bundle-header">
+                        <header class="bundle-header" style="--progress: @(Model.GetProgressPercent(bundle))%">
                             <h2>@bundle.BundleName</h2>
                             <span class="bundle-count">
                                 @bundle.GetSlotsFilled() / @bundle.SlotsRequired
@@ -75,6 +87,10 @@
                                             {
                                                 <img src="@Url.Content(imageUrl)" alt="" loading="lazy" />
                                             }
+                                            else
+                                            {
+                                                <span class="icon-missing" title="No icon found in Asset_SDV">?</span>
+                                            }
                                         </span>
                                         <span class="slot-text">
                                             <span class="slot-name">
@@ -101,26 +117,26 @@
     // Samme idé som Progress-siden (hent nyt data hvert 5. sekund), men vi bytter kun
     // bundle-listen ud i stedet for at genindlæse hele siden. Så blinker siden ikke,
     // og scroll-positionen bevares.
-    (function () {
+    (function() {
         var list = document.getElementById("bundle-list");
         var warning = document.getElementById("connection-warning");
 
         function refresh() {
             fetch(window.location.href, { cache: "no-store" })
-                .then(function (response) {
+                .then(function(response) {
                     if (response.ok) {
                         return response.text();
                     }
                     throw new Error("Server responded " + response.status);
                 })
-                .then(function (html) {
+                .then(function(html) {
                     var fresh = new DOMParser().parseFromString(html, "text/html").getElementById("bundle-list");
                     if (fresh) {
                         list.innerHTML = fresh.innerHTML;
                     }
                     warning.hidden = true;
                 })
-                .catch(function () {
+                .catch(function() {
                     warning.hidden = false;
                 });
         }

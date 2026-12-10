@@ -16,7 +16,7 @@ public class ProgressModel : PageModel
 
     // Den valgte save. Læses fra adressen, fx /Progress?SaveFolderName=Farm_123456789
     [BindProperty(SupportsGet = true)]
-    public string SaveFolderName { get; set; } = "Lovegood_449681413";
+    public string SaveFolderName { get; set; } = "SQL_456489686";
 
     public List<Save> Saves { get; set; } = new List<Save>();
 

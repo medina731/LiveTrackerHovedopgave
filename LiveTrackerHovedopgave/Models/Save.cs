@@ -20,11 +20,13 @@ public class Save
     {
         User user1 = new User(1, "Anders");
         User user2 = new User(2, "Mette");
+        User user3 = new User(3, "Testiana");
 
         List<Save> testSaves = new List<Save>();
         testSaves.Add(new Save(1, "Lovegood_449681413", user1));
         testSaves.Add(new Save(2, "Hovedgaard_987654321", user1));
         testSaves.Add(new Save(3, "Solgaarden_555555555", user2));
+        testSaves.Add(new Save(4, "SQL_456489686", user3));
 
         return testSaves;
     }
