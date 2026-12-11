@@ -1,0 +1,173 @@
+﻿@page
+@using LiveTrackerHovedopgave.Models
+@model LiveTrackerHovedopgave.Pages.OverviewModel
+@{
+    ViewData["Title"] = "Overview";
+    ViewData["HideNavigation"] = true;
+}
+
+<link rel="stylesheet" href="~/css/detail.css" asp-append-version="true" />
+
+<div class="detail-page">
+    <aside class="detail-sidebar">
+        <a asp-page="/Index" class="back-link">Home</a>
+        <a asp-page="/Overview" asp-route-saveFolderName="@Model.SaveFolderName" class="room-link active">Overview</a>
+
+        <h2>Saves</h2>
+        <form method="get" asp-page="/Overview" class="save-picker">
+            <select name="saveFolderName" aria-label="Choose save" onchange="this.form.submit()">
+                @foreach (KeyValuePair<string, List<Save>> group in Model.SavesByUser)
+                {
+                    <optgroup label="@group.Key">
+                        @foreach (Save save in group.Value)
+                        {
+                            <option value="@save.SaveFolderName" selected="@Model.IsSelectedSave(save)">@save.SaveFolderName</option>
+                        }
+                    </optgroup>
+                }
+            </select>
+            <noscript><button type="submit">Go</button></noscript>
+        </form>
+
+        <h2>Rooms</h2>
+        <nav class="room-list">
+            @foreach (GoldenScroll room in Model.Rooms)
+            {
+                <a asp-page="/Detail"
+                   asp-route-saveFolderName="@Model.SaveFolderName"
+                   asp-route-roomName="@room.RoomName"
+                   class="room-link">
+                    @room.RoomName
+                </a>
+            }
+        </nav>
+    </aside>
+
+    <section class="detail-main">
+        <p id="connection-warning" class="connection-warning" hidden>
+            Could not load new data right now. Trying again shortly.
+        </p>
+
+        <div id="bundle-list">
+            @if (Model.Rooms.Count == 0)
+            {
+                <p class="empty-message">No data found for this save.</p>
+            }
+
+            @if (Model.Rooms.Count > 0)
+            {
+                <div class="overall-progress" style="--progress: @(Model.TotalPercent)%">
+                    <h2>All bundles</h2>
+                    <span class="bundle-count">@Model.TotalFilled / @Model.TotalRequired</span>
+                </div>
+                <p class="overall-caption">@Model.CompletedBundles of @Model.TotalBundles bundles complete</p>
+
+                <div class="room-progress-grid">
+                    @foreach (GoldenScroll room in Model.Rooms)
+                    {
+                        <a asp-page="/Detail"
+                           asp-route-saveFolderName="@Model.SaveFolderName"
+                           asp-route-roomName="@room.RoomName"
+                           class="room-progress"
+                           style="--progress: @(Model.GetRoomPercent(room))%">
+                            <span class="room-progress-name">@room.RoomName</span>
+                            <span class="bundle-count">@Model.GetRoomFilled(room) / @Model.GetRoomRequired(room)</span>
+                        </a>
+                    }
+                </div>
+
+                foreach (GoldenScroll room in Model.Rooms)
+                {
+                    <section class="room-section">
+                        <h2 class="room-title">@room.RoomName</h2>
+
+                        @foreach (Bundle bundle in room.Bundles)
+                        {
+                            <article class="bundle-card @(bundle.IsComplete ? "complete" : "")">
+                                <header class="bundle-header" style="--progress: @(Model.GetProgressPercent(bundle))%">
+                                    <h2>@bundle.BundleName</h2>
+                                    <span class="bundle-count">
+                                        @Model.GetFilledCount(bundle) / @bundle.SlotsRequired
+                                        @if (bundle.IsComplete)
+                                        {
+                                            <span> - Complete</span>
+                                        }
+                                    </span>
+                                </header>
+
+                                <div class="bundle-body">
+                                    @if (bundle.Slots.Count > bundle.SlotsRequired)
+                                    {
+                                        <p class="bundle-hint">Deliver @bundle.SlotsRequired of @bundle.Slots.Count items</p>
+                                    }
+
+                                    <ul class="slot-list">
+                                        @foreach (BundleItemSlot slot in bundle.Slots)
+                                        {
+                                            string? imageUrl = Model.GetItemImageUrl(bundle, slot);
+
+                                            <li class="slot @(slot.IsFilled ? "filled" : "missing")">
+                                                <span class="slot-box" aria-hidden="true"></span>
+                                                <span class="slot-icon" aria-hidden="true">
+                                                    @if (imageUrl != null)
+                                                    {
+                                                        <img src="@Url.Content(imageUrl)" alt="" loading="lazy" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="icon-missing" title="No icon found in Asset_SDV">?</span>
+                                                    }
+                                                </span>
+                                                <span class="slot-text">
+                                                    <span class="slot-name">
+                                                        @slot.BundleItemName
+                                                        @if (slot.BundleItemQuantity > 1)
+                                                        {
+                                                            <span class="slot-quantity">x@(slot.BundleItemQuantity)</span>
+                                                        }
+                                                    </span>
+                                                    <span class="slot-status">@(slot.IsFilled ? "Delivered" : "Missing")</span>
+                                                </span>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </article>
+                        }
+                    </section>
+                }
+            }
+        </div>
+    </section>
+</div>
+
+<script>
+    // Samme idé som Detail-siden: hent nyt data hvert 5. sekund og byt kun indholdet ud,
+    // så siden ikke blinker, og scroll-positionen bevares.
+    (function() {
+        var list = document.getElementById("bundle-list");
+        var warning = document.getElementById("connection-warning");
+
+        function refresh() {
+            fetch(window.location.href, { cache: "no-store" })
+                .then(function(response) {
+                    if (response.ok) {
+                        return response.text();
+                    }
+                    throw new Error("Server responded " + response.status);
+                })
+                .then(function(html) {
+                    var fresh = new DOMParser().parseFromString(html, "text/html").getElementById("bundle-list");
+                    if (fresh) {
+                        list.innerHTML = fresh.innerHTML;
+                    }
+                    warning.hidden = true;
+                })
+                .catch(function() {
+                    warning.hidden = false;
+                });
+        }
+
+        setInterval(refresh, 5000);
+    })();
+</script>

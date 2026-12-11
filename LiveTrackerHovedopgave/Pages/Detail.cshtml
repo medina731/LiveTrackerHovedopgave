@@ -10,7 +10,8 @@
 
 <div class="detail-page">
     <aside class="detail-sidebar">
-        <a asp-page="/Index" class="back-link">Back to overview</a>
+        <a asp-page="/Index" class="back-link">Home</a>
+        <a asp-page="/Overview" asp-route-saveFolderName="@Model.SaveFolderName" class="room-link">Overview</a>
 
         <h2>Saves</h2>
         <form method="get" asp-page="/Detail" class="save-picker">
@@ -61,7 +62,7 @@
                         <header class="bundle-header" style="--progress: @(Model.GetProgressPercent(bundle))%">
                             <h2>@bundle.BundleName</h2>
                             <span class="bundle-count">
-                                @bundle.GetSlotsFilled() / @bundle.SlotsRequired
+                                @Model.GetFilledCount(bundle) / @bundle.SlotsRequired
                                 @if (bundle.IsComplete)
                                 {
                                     <span> - Complete</span>
