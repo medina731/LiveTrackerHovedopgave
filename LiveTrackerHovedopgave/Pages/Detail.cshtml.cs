@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace LiveTrackerHovedopgave.Pages
 {
+    // Viser ét rum ad gangen. Siden har sin egen kopi af koden til saves, ikoner og procent (samme som OverviewModel).
     public class DetailModel : PageModel
     {
         private readonly IBundleRepository _bundleRepository;
@@ -20,15 +21,15 @@ namespace LiveTrackerHovedopgave.Pages
         [BindProperty(SupportsGet = true)]
         public string SaveFolderName { get; set; } = "SQL_456489686";
 
-        [BindProperty(SupportsGet = true)]
-        public string? RoomName { get; set; }
-
         public List<GoldenScroll> Rooms { get; private set; } = new List<GoldenScroll>();
-
-        public GoldenScroll? SelectedRoom { get; private set; }
 
         // Alle hardcodede saves, grupperet på brugerens navn til dropdown-menuen.
         public Dictionary<string, List<Save>> SavesByUser { get; private set; } = new Dictionary<string, List<Save>>();
+
+        [BindProperty(SupportsGet = true)]
+        public string? RoomName { get; set; }
+
+        public GoldenScroll? SelectedRoom { get; private set; }
 
         public DetailModel(IBundleRepository bundleRepository, IWebHostEnvironment environment, ILogger<DetailModel> logger)
         {
@@ -39,9 +40,82 @@ namespace LiveTrackerHovedopgave.Pages
 
         public void OnGet()
         {
+            LoadData();
+            SelectedRoom = FindSelectedRoom();
+        }
+
+        // Henter saves til dropdown-menuen og rummene (uden de skjulte) for det valgte save.
+        private void LoadData()
+        {
             SavesByUser = GroupSavesByUser(Save.GetAll());
             Rooms = RemoveHiddenRooms(_bundleRepository.GetAll(SaveFolderName));
-            SelectedRoom = FindSelectedRoom();
+        }
+
+        public bool IsSelected(GoldenScroll room)
+        {
+            if (SelectedRoom == null)
+            {
+                return false;
+            }
+            return room.RoomName == SelectedRoom.RoomName;
+        }
+
+        private GoldenScroll? FindSelectedRoom()
+        {
+            foreach (GoldenScroll room in Rooms)
+            {
+                if (room.RoomName == RoomName)
+                {
+                    return room;
+                }
+            }
+
+            if (Rooms.Count > 0)
+            {
+                return Rooms[0];
+            }
+            return null;
+        }
+
+        public bool IsSelectedSave(Save save)
+        {
+            return save.SaveFolderName == SaveFolderName;
+        }
+
+        // Antal afleverede slots, men aldrig mere end bundlet kræver. Spillet markerer alle slots som afleveret,
+        // når et bundle med valgfrie items bliver færdigt, og så skal tælleren stadig vise fx 4 / 4 og ikke 6 / 4.
+        public int GetFilledCount(Bundle bundle)
+        {
+            int filled = bundle.GetSlotsFilled();
+            if (filled > bundle.SlotsRequired)
+            {
+                return bundle.SlotsRequired;
+            }
+            return filled;
+        }
+
+        // Hvor mange procent (0 til 100) af de krævede slots der er afleveret. Bruges til at farve progress-boksen.
+        public int GetProgressPercent(Bundle bundle)
+        {
+            if (bundle.IsComplete)
+            {
+                return 100;
+            }
+            return GetPercent(GetFilledCount(bundle), bundle.SlotsRequired);
+        }
+
+        // Procent mellem 0 og 100. Er der intet at aflevere (0 krævede), viser vi 0 i stedet for at dividere med nul.
+        private static int GetPercent(int filled, int required)
+        {
+            if (required <= 0)
+            {
+                return 0;
+            }
+            if (filled >= required)
+            {
+                return 100;
+            }
+            return filled * 100 / required;
         }
 
         // Rum der ikke skal vises på siden (hverken i sidebaren eller som valgt rum). Tilføj flere navne her, hvis der kommer flere.
@@ -74,21 +148,6 @@ namespace LiveTrackerHovedopgave.Pages
             return false;
         }
 
-        public bool IsSelectedSave(Save save)
-        {
-            return save.SaveFolderName == SaveFolderName;
-        }
-
-        // Hvor mange procent (0 til 100) af de krævede slots der er afleveret. Bruges til at farve progress-boksen.
-        public int GetProgressPercent(Bundle bundle)
-        {
-            if (bundle.IsComplete)
-            {
-                return 100;
-            }
-            return bundle.GetSlotsFilled() * 100 / bundle.SlotsRequired;
-        }
-
         private static Dictionary<string, List<Save>> GroupSavesByUser(List<Save> saves)
         {
             Dictionary<string, List<Save>> grouped = new Dictionary<string, List<Save>>();
@@ -102,15 +161,6 @@ namespace LiveTrackerHovedopgave.Pages
                 grouped[userName].Add(save);
             }
             return grouped;
-        }
-
-        public bool IsSelected(GoldenScroll room)
-        {
-            if (SelectedRoom == null)
-            {
-                return false;
-            }
-            return room.RoomName == SelectedRoom.RoomName;
         }
 
         // Returnerer en sti til ikonet for en slot (til Url.Content), eller null hvis vi ikke har et billede.
@@ -157,23 +207,6 @@ namespace LiveTrackerHovedopgave.Pages
                     _logger.LogWarning("No icon found in Asset_SDV for item '{ItemName}'", name);
                 }
             }
-        }
-
-        private GoldenScroll? FindSelectedRoom()
-        {
-            foreach (GoldenScroll room in Rooms)
-            {
-                if (room.RoomName == RoomName)
-                {
-                    return room;
-                }
-            }
-
-            if (Rooms.Count > 0)
-            {
-                return Rooms[0];
-            }
-            return null;
         }
 
         // Nogle items hedder noget andet i spillet end i filnavnet. Spillet kalder fx Large Goat Milk for
