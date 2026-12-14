@@ -118,11 +118,25 @@ body {
     white-space: nowrap;
 }
 
+/* Items-boksen bruger Asset_SDV/Item_Card.png i stedet for den lyseblå boks.
+   Billedet er et 1920x1080-lærred med selve kortet midt i (x 518-1402, y 448-608), så vi
+   skærer kortet ud med border-image: slice-tallene er billedets pixels, outset skubber
+   lærredets gennemsigtige kant ud over boksen, og width gør hjørnerne lige så store som rammen.
+   --card-scale styrer hvor tyk rammen bliver (0.5 = halv størrelse af tegningen). */
 .bundle-body {
+    --card-scale: 0.5;
     margin: 0;
     padding: 0.9rem 1rem 1rem;
-    background: var(--panel);
-    border-radius: 28px;
+    background: none;
+    border-style: solid;
+    border-color: transparent;
+    border-width: calc(20px * var(--card-scale)) calc(22px * var(--card-scale));
+    border-image-source: url("../Asset_SDV/Item_Card.png");
+    border-image-slice: 468 540 492 540 fill;
+    border-image-width: calc(468px * var(--card-scale)) calc(540px * var(--card-scale)) calc(492px * var(--card-scale)) calc(540px * var(--card-scale));
+    border-image-outset: calc(448px * var(--card-scale)) calc(518px * var(--card-scale)) calc(472px * var(--card-scale)) calc(518px * var(--card-scale));
+    border-image-repeat: stretch;
+    image-rendering: pixelated;
 }
 
 .bundle-hint {
