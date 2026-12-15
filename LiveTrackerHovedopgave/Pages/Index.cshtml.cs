@@ -12,12 +12,14 @@ namespace LiveTrackerHovedopgave.Pages
         [BindProperty(SupportsGet = true)]
         public string SaveFolderName { get; set; } = "SQL_456489686";
 
-        private static readonly List<string> GoldenScrollNavne = new List<string>
+        // All hardcoded saves, grouped by the user's name for the dropdown menu.
+        public Dictionary<string, List<Save>> SavesByUser { get; private set; } = new Dictionary<string, List<Save>>();
+
+        private static readonly List<string> GoldenScrollNames = new List<string>
         {
             "Pantry", "Crafts Room", "Fish Tank", "Boiler Room", "Vault", "Bulletin Board"
         };
 
-        public List<Save> Saves { get; set; } = new List<Save>();
         public List<GoldenScroll> Rooms { get; set; } = new List<GoldenScroll>();
 
         public IndexModel(IBundleRepository repository)
@@ -27,9 +29,25 @@ namespace LiveTrackerHovedopgave.Pages
 
         public void OnGet()
         {
-            Saves = Save.GetAll();
-            List<GoldenScroll> alleRum = _repository.GetAll(SaveFolderName);
-            Rooms = alleRum.Where(r => GoldenScrollNavne.Contains(r.RoomName)).ToList();
+            SavesByUser = GroupSavesByUser(Save.GetAll());
+
+            List<GoldenScroll> allRooms = _repository.GetAll(SaveFolderName);
+            Rooms = allRooms.Where(r => GoldenScrollNames.Contains(r.RoomName)).ToList();
+        }
+
+        private static Dictionary<string, List<Save>> GroupSavesByUser(List<Save> saves)
+        {
+            Dictionary<string, List<Save>> grouped = new Dictionary<string, List<Save>>();
+            foreach (Save save in saves)
+            {
+                string userName = save.User.UserName;
+                if (grouped.ContainsKey(userName) == false)
+                {
+                    grouped.Add(userName, new List<Save>());
+                }
+                grouped[userName].Add(save);
+            }
+            return grouped;
         }
     }
 }

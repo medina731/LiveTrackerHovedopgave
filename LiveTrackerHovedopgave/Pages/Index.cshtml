@@ -10,18 +10,21 @@
     <img class="Player-ikon" src="~/Asset_SDV/Player1.png" alt="Player" />
 
     <h2>Saves</h2>
-    <form method="get">
-        <select name="SaveFolderName" onchange="this.form.submit()">
-            @foreach (var save in Model.Saves)
+    <form method="get" asp-page="/Index">
+        <select name="SaveFolderName" aria-label="Choose save" onchange="this.form.submit()">
+            @foreach (var group in Model.SavesByUser)
             {
-                <option value="@save.SaveFolderName" selected="@(save.SaveFolderName == Model.SaveFolderName)">
-                    @save.SaveFolderName
-                </option>
+                <optgroup label="@group.Key">
+                    @foreach (var save in group.Value)
+                    {
+                        <option value="@save.SaveFolderName" selected="@(save.SaveFolderName == Model.SaveFolderName)">@save.SaveFolderName</option>
+                    }
+                </optgroup>
             }
         </select>
     </form>
 
-    <h2>GoldenScrolls</h2>
+    <h2>Rooms</h2>
     <ul>
         @foreach (var room in Model.Rooms)
         {
@@ -31,7 +34,7 @@
         }
     </ul>
 
-    <h2><a asp-page="/Detail" asp-route-SaveFolderName="@Model.SaveFolderName">Bundles</a></h2>
+    <h2><a asp-page="/Detail" asp-route-SaveFolderName="@Model.SaveFolderName">Overview</a></h2>
 
     <div class="hobby-note">
         Hobby project. Not affiliated with ConcernedApe. Stardew Valley and its assets are &copy; ConcernedApe LLC.
@@ -45,7 +48,9 @@
         @foreach (var room in Model.Rooms)
         {
             string cssClass = room.RoomName.ToLower().Replace(" ", "-");
-
+             bool isComplete = room.Bundles.Count > 0 && room.Bundles.All(b => b.IsComplete);
+            string completeClass = isComplete ? "complete" : "";
+ 
             <a class="scroll-kort @cssClass" asp-page="/Detail" asp-route-RoomName="@room.RoomName" asp-route-SaveFolderName="@Model.SaveFolderName">
                 <img src="~/Asset_SDV/Golden_Scroll.png" alt="@room.RoomName" />
                 <span>@room.RoomName</span>
