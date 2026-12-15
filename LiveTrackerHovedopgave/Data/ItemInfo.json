@@ -1,0 +1,680 @@
+{
+  "Largemouth Bass": {
+    "Season": "Any",
+    "Time": "6am - 7pm",
+    "Weather": "Any",
+    "Location": "Mountain Lake"
+  },
+  "Carp": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Mountain Lake, Secret Woods, Sewers, Mutant Bug Lair"
+  },
+  "Bullhead": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Mountain Lake"
+  },
+  "Sturgeon": {
+    "Season": "Summer, Winter",
+    "Time": "6am - 7pm",
+    "Weather": "Any",
+    "Location": "Mountain Lake"
+  },
+  "Walleye": {
+    "Season": "Fall, Winter (only with Rain Totem)",
+    "Time": "12pm - 2am",
+    "Weather": "Rain",
+    "Location": "Town River, Forest River, Forest Pond, Mountain Lake"
+  },
+  "Bream": {
+    "Season": "Any",
+    "Time": "6pm - 2am",
+    "Weather": "Any",
+    "Location": "Town River, Forest River"
+  },
+  "Eel": {
+    "Season": "Spring, Fall",
+    "Time": "4pm - 2am",
+    "Weather": "Rain",
+    "Location": "Ocean"
+  },
+  "Sunfish": {
+    "Season": "Spring, Summer",
+    "Time": "6am - 7pm",
+    "Weather": "Sun, Wind",
+    "Location": "Town River, Forest River"
+  },
+  "Catfish": {
+    "Season": "Spring, Fall, Winter (only with Rain Totem)",
+    "Time": "6am - 12am",
+    "Weather": "Rain",
+    "Location": "Town River, Forest River, Secret Woods, Witch's Swamp"
+  },
+  "Shad": {
+    "Season": "Spring, Summer, Fall",
+    "Time": "9am - 2am",
+    "Weather": "Rain",
+    "Location": "Town River, Forest River"
+  },
+  "Tiger Trout": {
+    "Season": "Fall, Winter",
+    "Time": "6am - 7pm",
+    "Weather": "Any",
+    "Location": "Town River, Forest River"
+  },
+  "Sardine": {
+    "Season": "Spring, Fall, Winter",
+    "Time": "6am - 7pm",
+    "Weather": "Any",
+    "Location": "Ocean"
+  },
+  "Tuna": {
+    "Season": "Summer, Winter",
+    "Time": "6am - 7pm",
+    "Weather": "Any",
+    "Location": "Ocean"
+  },
+  "Red Snapper": {
+    "Season": "Summer, Fall, Winter (only with Rain Totem)",
+    "Time": "6am - 7pm",
+    "Weather": "Rain",
+    "Location": "Ocean"
+  },
+  "Tilapia": {
+    "Season": "Summer, Fall",
+    "Time": "6am - 2pm",
+    "Weather": "Any",
+    "Location": "Ocean"
+  },
+  "Pufferfish": {
+    "Season": "Summer",
+    "Time": "12pm - 4pm",
+    "Weather": "Sun",
+    "Location": "Ocean"
+  },
+  "Ghostfish": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (floors 20 and 60); dropped by Ghosts"
+  },
+  "Sandfish": {
+    "Season": "Any",
+    "Time": "6am - 8pm",
+    "Weather": "Any",
+    "Location": "Calico Desert"
+  },
+  "Woodskip": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Secret Woods, Forest Farm"
+  },
+  "Chub": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Forest River, Mountain Lake"
+  },
+  "Lobster": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in the Ocean"
+  },
+  "Crab": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in the Ocean"
+  },
+  "Cockle": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in the Ocean"
+  },
+  "Mussel": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in the Ocean"
+  },
+  "Shrimp": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in the Ocean"
+  },
+  "Oyster": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in the Ocean"
+  },
+  "Clam": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in the Ocean"
+  },
+  "Crayfish": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in rivers and lakes (freshwater)"
+  },
+  "Snail": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in rivers and lakes (freshwater)"
+  },
+  "Periwinkle": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Crab Pot in rivers and lakes (freshwater)"
+  },
+  "Daffodil": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Dandelion": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Leek": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging); most on the Mountain and Backwoods"
+  },
+  "Wild Horseradish": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Spice Berry": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Grape": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Sweet Pea": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Common Mushroom": {
+    "Season": "Fall (also Spring in Secret Woods)",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Foraging around the valley, Secret Woods, Forest Farm"
+  },
+  "Wild Plum": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Hazelnut": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Blackberry": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging); blackberry bushes (Fall 8-11)"
+  },
+  "Crocus": {
+    "Season": "Winter",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Crystal Fruit": {
+    "Season": "Winter",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pelican Town, Bus Stop, Cindersap Forest, Mountain, Backwoods, Railroad (foraging)"
+  },
+  "Snow Yam": {
+    "Season": "Winter",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Dig up artifact spots (wiggling worms) with a Hoe"
+  },
+  "Winter Root": {
+    "Season": "Winter",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Dig up artifact spots (wiggling worms) with a Hoe"
+  },
+  "Coconut": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Calico Desert (foraging)"
+  },
+  "Cactus Fruit": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Calico Desert (foraging)"
+  },
+  "Cave Carrot": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (foraging)"
+  },
+  "Morel": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Secret Woods, Forest Farm"
+  },
+  "Purple Mushroom": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (floor 81 and deeper), Skull Cavern"
+  },
+  "Red Mushroom": {
+    "Season": "Summer, Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Secret Woods, The Mines"
+  },
+  "Sea Urchin": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Beach, in the tide pool east of the wooden footbridge"
+  },
+  "Nautilus Shell": {
+    "Season": "Winter",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Beach"
+  },
+  "Fiddlehead Fern": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Secret Woods"
+  },
+  "Truffle": {
+    "Season": "Spring, Summer, Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Found by Pigs foraging on outdoor grass"
+  },
+  "Maple Syrup": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Tapper on a Maple Tree"
+  },
+  "Oak Resin": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Tapper on an Oak Tree"
+  },
+  "Pine Tar": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Tapper on a Pine Tree"
+  },
+  "Parsnip": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Parsnip Seeds (Pierre's General Store)"
+  },
+  "Green Bean": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Bean Starter (Pierre's General Store)"
+  },
+  "Cauliflower": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Cauliflower Seeds (Pierre's General Store)"
+  },
+  "Potato": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Potato Seeds (Pierre's General Store)"
+  },
+  "Tomato": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Tomato Seeds (Pierre's General Store)"
+  },
+  "Hot Pepper": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Pepper Seeds (Pierre's General Store)"
+  },
+  "Blueberry": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Blueberry Seeds (Pierre's General Store)"
+  },
+  "Melon": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Melon Seeds (Pierre's General Store)"
+  },
+  "Corn": {
+    "Season": "Summer, Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Corn Seeds (Pierre's General Store)"
+  },
+  "Eggplant": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Eggplant Seeds (Pierre's General Store)"
+  },
+  "Pumpkin": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Pumpkin Seeds (Pierre's General Store)"
+  },
+  "Yam": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Yam Seeds (Pierre's General Store)"
+  },
+  "Wheat": {
+    "Season": "Summer, Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Wheat Seeds (Pierre's General Store)"
+  },
+  "Red Cabbage": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Red Cabbage Seeds; sold from Year 2 (Pierre's General Store)"
+  },
+  "Sunflower": {
+    "Season": "Summer, Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Sunflower Seeds (Pierre's General Store)"
+  },
+  "Poppy": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Grown from Poppy Seeds (Pierre's General Store)"
+  },
+  "Hay": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Cut grass with a Scythe (stored in a Silo)"
+  },
+  "Apple": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Apple Tree (Apple Sapling from Pierre's General Store)"
+  },
+  "Apricot": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Apricot Tree (Apricot Sapling from Pierre's General Store)"
+  },
+  "Cherry": {
+    "Season": "Spring",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Cherry Tree (Cherry Sapling from Pierre's General Store)"
+  },
+  "Orange": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Orange Tree (Orange Sapling from Pierre's General Store)"
+  },
+  "Peach": {
+    "Season": "Summer",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Peach Tree (Peach Sapling from Pierre's General Store)"
+  },
+  "Pomegranate": {
+    "Season": "Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Pomegranate Tree (Pomegranate Sapling from Pierre's General Store)"
+  },
+  "Large Milk": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Cow in a Barn"
+  },
+  "Large Goat Milk": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Goat in a Barn"
+  },
+  "Large Egg": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Chicken in a Coop"
+  },
+  "Duck Egg": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Duck in a Coop"
+  },
+  "Duck Feather": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Duck in a Coop"
+  },
+  "Wool": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Sheep in a Barn or Rabbit in a Coop"
+  },
+  "Rabbit's Foot": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Rabbit in a Coop"
+  },
+  "Truffle Oil": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Made in an Oil Maker from a Truffle"
+  },
+  "Cloth": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Made in a Loom from Wool"
+  },
+  "Goat Cheese": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Made in a Cheese Press from Goat Milk"
+  },
+  "Cheese": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Made in a Cheese Press from Milk"
+  },
+  "Honey": {
+    "Season": "Spring, Summer, Fall",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Made by a Bee House (does not work in Winter)"
+  },
+  "Jelly": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Made in a Preserves Jar from any fruit"
+  },
+  "Wine": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Made in a Keg from any fruit"
+  },
+  "Copper Bar": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Smelted in a Furnace from 5 Copper Ore and 1 Coal"
+  },
+  "Iron Bar": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Smelted in a Furnace from 5 Iron Ore and 1 Coal"
+  },
+  "Gold Bar": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Smelted in a Furnace from 5 Gold Ore and 1 Coal"
+  },
+  "Fried Egg": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Cooked in the Kitchen from 1 Egg"
+  },
+  "Maki Roll": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Cooked in the Kitchen from any Fish, Seaweed and Rice"
+  },
+  "Slime": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Dropped by Slimes in The Mines and Skull Cavern"
+  },
+  "Bat Wing": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Dropped by Bats in The Mines and Skull Cavern"
+  },
+  "Solar Essence": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Dropped by Ghosts, Metal Heads, Mummies and Squid Kids"
+  },
+  "Void Essence": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Dropped by Shadow monsters, Spiders and Serpents"
+  },
+  "Quartz": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (floors 1-120), found on the ground"
+  },
+  "Earth Crystal": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (floors 1-39)"
+  },
+  "Frozen Tear": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (floors 40-79)"
+  },
+  "Fire Quartz": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (floors 80-120)"
+  },
+  "Aquamarine": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Gem Nodes in The Mines (floor 40 and deeper)"
+  },
+  "Frozen Geode": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "The Mines (floors 40-79), from rocks and monsters"
+  },
+  "Wood": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Chop trees with an Axe"
+  },
+  "Stone": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Break rocks with a Pickaxe"
+  },
+  "Hardwood": {
+    "Season": "Any",
+    "Time": "Any",
+    "Weather": "Any",
+    "Location": "Large stumps and logs (Steel Axe) and Secret Woods"
+  }
+}
