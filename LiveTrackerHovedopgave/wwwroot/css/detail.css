@@ -367,3 +367,61 @@ body {
     color: #fff;
     text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
 }
+
+/* ---------- Info-popup ved hover (Season, Time, Weather, Location) ---------- */
+.slot {
+    position: relative;
+}
+
+    .slot[tabindex]:focus {
+        outline: none;
+    }
+
+.slot-tooltip {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 4px);
+    z-index: 30;
+    width: max-content;
+    max-width: min(340px, 90vw);
+    padding: 0.5rem 0.75rem 0.6rem;
+    background: #fbe3b0;
+    border: 3px solid #8b4a14;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px #5c2f0c, 0 4px 10px rgba(0, 0, 0, 0.35);
+    color: #3b2208;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    pointer-events: none;
+}
+
+.slot:hover,
+.slot:focus {
+    z-index: 30;
+}
+
+    .slot:hover .slot-tooltip,
+    .slot:focus .slot-tooltip {
+        display: block;
+    }
+
+.tooltip-title {
+    display: block;
+    margin-bottom: 0.25rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid #c98f4a;
+    font-size: 1.3rem;
+}
+
+.tooltip-line {
+    display: block;
+}
+
+.tooltip-label {
+    color: #8b4a14;
+}
+
+    .tooltip-label::after {
+        content: ":";
+    }

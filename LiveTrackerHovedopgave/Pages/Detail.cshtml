@@ -80,8 +80,9 @@
                                 @foreach (BundleItemSlot slot in bundle.Slots)
                                 {
                                     string? imageUrl = Model.GetItemImageUrl(bundle, slot);
+                                    List<KeyValuePair<string, string>> infoLines = Model.GetItemInfoLines(slot);
 
-                                    <li class="slot @(slot.IsFilled ? "filled" : "missing")">
+                                    <li class="slot @(slot.IsFilled ? "filled" : "missing")" tabindex="@(infoLines.Count > 0 ? "0" : null)">
                                         <span class="slot-box" aria-hidden="true"></span>
                                         <span class="slot-icon" aria-hidden="true">
                                             @if (imageUrl != null)
@@ -103,6 +104,16 @@
                                             </span>
                                             <span class="slot-status">@(slot.IsFilled ? "Delivered" : "Missing")</span>
                                         </span>
+                                        @if (infoLines.Count > 0)
+                                        {
+                                            <span class="slot-tooltip" role="tooltip">
+                                                <span class="tooltip-title">@slot.BundleItemName</span>
+                                                @foreach (KeyValuePair<string, string> line in infoLines)
+                                                {
+                                                    <span class="tooltip-line"><span class="tooltip-label">@line.Key</span> @line.Value</span>
+                                                }
+                                            </span>
+                                        }
                                     </li>
                                 }
                             </ul>
@@ -133,7 +144,9 @@
                 .then(function(html) {
                     var fresh = new DOMParser().parseFromString(html, "text/html").getElementById("bundle-list");
                     if (fresh) {
-                        list.innerHTML = fresh.innerHTML;
+                        if (list.innerHTML !== fresh.innerHTML) {
+                            list.innerHTML = fresh.innerHTML;
+                        }
                     }
                     warning.hidden = true;
                 })

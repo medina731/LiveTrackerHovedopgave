@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using LiveTrackerHovedopgave.Models;
 using LiveTrackerHovedopgave.Services.Interfaces;
 using Microsoft.AspNetCore.Hosting;
@@ -345,6 +346,79 @@ namespace LiveTrackerHovedopgave.Pages
                 }
             }
             return count;
+        }
+
+        // ---------- Info-popup (Season, Time, Weather, Location) fra Data/ItemInfo.json ----------
+        // Filen ligger i projektmappen (ikke i wwwroot), og nøglen er item-navnet. Vi læser den én gang og husker den.
+        // Ændringer i filen kræver en genstart af web-applikationen.
+        private static readonly string[] InfoFields = { "Season", "Time", "Weather", "Location" };
+        private static readonly object _itemInfoLock = new object();
+        private static Dictionary<string, Dictionary<string, string>>? _itemInfo;
+
+        // Returnerer de linjer, der skal stå i popup'en for en slot (tom liste = ingen popup).
+        public List<KeyValuePair<string, string>> GetItemInfoLines(BundleItemSlot slot)
+        {
+            List<KeyValuePair<string, string>> lines = new List<KeyValuePair<string, string>>();
+            Dictionary<string, Dictionary<string, string>> info = GetItemInfo();
+
+            string key = ApplyImageAlias(NormalizeName(slot.BundleItemName));
+            if (info.TryGetValue(key, out Dictionary<string, string>? fields) == false)
+            {
+                return lines;
+            }
+
+            foreach (string field in InfoFields)
+            {
+                if (fields.TryGetValue(field, out string? value) && string.IsNullOrWhiteSpace(value) == false)
+                {
+                    lines.Add(new KeyValuePair<string, string>(field, value));
+                }
+            }
+            return lines;
+        }
+
+        private Dictionary<string, Dictionary<string, string>> GetItemInfo()
+        {
+            lock (_itemInfoLock)
+            {
+                Dictionary<string, Dictionary<string, string>>? info = _itemInfo;
+                if (info == null)
+                {
+                    info = LoadItemInfo(Path.Combine(_environment.ContentRootPath, "Data", "ItemInfo.json"));
+                    _itemInfo = info;
+                }
+                return info;
+            }
+        }
+
+        private Dictionary<string, Dictionary<string, string>> LoadItemInfo(string path)
+        {
+            Dictionary<string, Dictionary<string, string>> result = new Dictionary<string, Dictionary<string, string>>();
+            if (System.IO.File.Exists(path) == false)
+            {
+                _logger.LogWarning("Item info file not found: {Path}. Items will have no info popup.", path);
+                return result;
+            }
+
+            try
+            {
+                Dictionary<string, Dictionary<string, string>>? raw =
+                    JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(System.IO.File.ReadAllText(path));
+                if (raw != null)
+                {
+                    foreach (KeyValuePair<string, Dictionary<string, string>> entry in raw)
+                    {
+                        // Samme navne-regel som ikonerne, så "Rabbit's Foot" og "rabbits foot" er det samme.
+                        result[NormalizeName(entry.Key)] = entry.Value;
+                    }
+                }
+            }
+            catch (JsonException exception)
+            {
+                // Typisk en glemt komma eller et citationstegn. Siden virker stadig, bare uden popups.
+                _logger.LogError("ItemInfo.json is not valid JSON ({Message}). Items will have no info popup.", exception.Message);
+            }
+            return result;
         }
 
         // "Dish O' The Sea" og "Dish_O'_The_Sea" bliver begge til "dishothesea".
