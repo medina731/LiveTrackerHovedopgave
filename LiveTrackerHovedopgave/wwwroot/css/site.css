@@ -175,12 +175,6 @@ body.forside {
         position: relative; /* the veil is placed relative to the card */
     }
 
-        body.forside .scroll-kort.complete::after {
-            content: "";
-            position: absolute;
-            inset: 0; /* covers the whole card */
-            background-color: rgba(120, 120, 120, 0.6);
-        }
 
     body.forside .scroll-kort.pantry {
         --room-color: orange;
@@ -204,4 +198,22 @@ body.forside {
 
     body.forside .scroll-kort.bulletin-board {
         --room-color: mediumpurple;
+    }
+
+    body.forside .completed-banner {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%) ;
+        width: 210%;
+        height: 210px;
+        background: url('../Asset_SDV/Item_Card.png') center / 100% 100% no-repeat;
+        image-rendering: pixelated;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Stardew Valley", sans-serif;
+        font-size: 2rem;
+        color: #3b2208;
+        pointer-events: none;
     }

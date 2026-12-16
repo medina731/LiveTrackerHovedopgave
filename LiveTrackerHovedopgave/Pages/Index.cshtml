@@ -51,9 +51,13 @@
              bool isComplete = room.Bundles.Count > 0 && room.Bundles.All(b => b.IsComplete);
             string completeClass = isComplete ? "complete" : "";
  
-            <a class="scroll-kort @cssClass" asp-page="/Detail" asp-route-RoomName="@room.RoomName" asp-route-SaveFolderName="@Model.SaveFolderName">
+            <a class="scroll-kort @cssClass @completeClass" asp-page="/Detail" asp-route-RoomName="@room.RoomName" asp-route-SaveFolderName="@Model.SaveFolderName">
                 <img src="~/Asset_SDV/Golden_Scroll.png" alt="@room.RoomName" />
                 <span>@room.RoomName</span>
+                @if (isComplete)
+                {
+                    <div class="completed-banner">Completed!</div>
+                }
             </a>
         }
     </section>
