@@ -381,7 +381,7 @@ body {
     display: none;
     position: absolute;
     left: 0;
-    bottom: calc(100% + 4px);
+    top: calc(100% + 4px); /* Under itemet: over siden kan man ikke scrolle op, så popup'en ville blive skåret af øverst. */
     z-index: 30;
     width: max-content;
     max-width: min(340px, 90vw);
