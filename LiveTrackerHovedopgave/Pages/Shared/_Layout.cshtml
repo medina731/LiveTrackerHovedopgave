@@ -64,6 +64,10 @@
             const html = await (await fetch(location.href)).text();
             const ny = new DOMParser().parseFromString(html, "text/html");
             document.querySelector(".scroll-grid").innerHTML = ny.querySelector(".scroll-grid").innerHTML;
+
+            const gammelBox = document.querySelector(".player-box");
+            const nyBox = ny.querySelector(".player-box");
+            if (gammelBox && nyBox) gammelBox.className = nyBox.className;
         }, 5000);
     </script>
 

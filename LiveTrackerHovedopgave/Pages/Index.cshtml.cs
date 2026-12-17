@@ -14,6 +14,7 @@ namespace LiveTrackerHovedopgave.Pages
 
         // All hardcoded saves, grouped by the user's name for the dropdown menu.
         public Dictionary<string, List<Save>> SavesByUser { get; private set; } = new Dictionary<string, List<Save>>();
+        public bool IsNight => TimeState.IsNight.GetValueOrDefault(SaveFolderName ?? "");
 
         private static readonly List<string> GoldenScrollNames = new List<string>
         {
