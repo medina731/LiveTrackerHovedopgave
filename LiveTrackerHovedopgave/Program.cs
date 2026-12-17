@@ -1,3 +1,4 @@
+using LiveTrackerHovedopgave.Models;
 using LiveTrackerHovedopgave.Services.Interfaces;
 using LiveTrackerHovedopgave.Services.Repositories;
 
@@ -29,5 +30,10 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 app.MapControllers();
-//Hi Mikka
+
+app.MapPost("/api/time/{save}", (string save, bool isNight) =>
+{
+    TimeState.IsNight[save] = isNight;
+    return Results.Ok();
+});
 app.Run();

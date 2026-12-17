@@ -7,7 +7,9 @@
 }
 
 <aside class="sidebar">
-    <img class="Player-ikon" src="~/Asset_SDV/Player1.png" alt="Player" />
+    <div class="player-box @(Model.IsNight ? "night" : "day")">
+        <img class="player-sprite" src="~/Asset_SDV/Player2.png" alt="Player" />
+    </div>
 
     <h2>Saves</h2>
     <form method="get" asp-page="/Index">

@@ -92,9 +92,28 @@ body.forside {
         text-decoration: none;
     }
 
-    body.forside .Player-ikon {
+    body.forside .player-box {
         width: 100px;
-        height: 100px;
+        height: 150px;
+        background-size: 100% 100%;
+        image-rendering: pixelated;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 18px;
+        box-sizing: border-box;
+    }
+
+        body.forside .player-box.day {
+            background-image: url('../Asset_SDV/Baggrund_Dag.png');
+        }
+
+        body.forside .player-box.night {
+            background-image: url('../Asset_SDV/Baggrund_Nat.png');
+        }
+
+    body.forside .player-sprite {
+        height: 64px;
         image-rendering: pixelated;
     }
 
