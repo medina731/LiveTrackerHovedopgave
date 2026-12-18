@@ -88,11 +88,6 @@ body {
     margin-bottom: 1.5rem;
 }
 
-    /* Færdige bundles får en grøn kant om selve bundle-boksen. */
-    .bundle-card.complete .bundle-body {
-        outline: 3px solid var(--done-green);
-    }
-
 .bundle-header {
     display: flex;
     justify-content: space-between;
@@ -425,3 +420,76 @@ body {
     .tooltip-label::after {
         content: ":";
     }
+
+/* ---------- Note over færdige bundles (Asset_SDV/Bundle_Complete_Note.png) ----------
+   Noten tilpasser sig selv items-rammen: .bundle-note fylder rammen minus en lille margen foroven og forneden.
+   Papiret er et 9-slice-billede (border-image): hjørner og kanter beholder deres udseende, mens midten strækkes.
+   Derfor kan noten være bredere end 16:9, og i en lav ramme (få items) bliver den bred i stedet for lille.
+   Teksten skaleres med notens størrelse (cqh/cqw), så den fylder papiret uanset rammens størrelse.
+   Teksten er almindelig HTML, så den kan vise bundlets navn og bruge spillets skrifttype. */
+.bundle-body {
+    position: relative; /* Noten placeres i forhold til items-boksen. */
+}
+
+.bundle-note {
+    --note-gap: 6px; /* Afstand fra notens kant til rammens kant foroven og forneden. Større tal giver en mindre note. */
+    --note-max-height: 180px; /* Højeste note. Billedet er 320x180, så større end det bliver det kun udtværet. */
+    --note-ratio: 3.6; /* Bredde / højde i lave rammer. 1.78 er billedets egen form (16:9). Større tal giver en bredere note med plads til større tekst. */
+    --note-max-width: 432px; /* Bredeste note. I høje rammer (hvor noten når max-højde) er den derfor ikke bredere end før. */
+    position: absolute;
+    top: var(--note-gap);
+    bottom: var(--note-gap);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    container-type: size; /* Så papiret kan regne sin bredde og højde ud fra rammen (cqw/cqh). */
+    z-index: 5;
+    pointer-events: none; /* Så hover-popup og klik på items nedenunder stadig virker. */
+}
+
+.bundle-note-paper {
+    --note-h: min(100cqh, var(--note-max-height));
+    position: relative;
+    box-sizing: border-box;
+    height: var(--note-h);
+    width: min(100cqw, var(--note-max-width), calc(var(--note-h) * var(--note-ratio)));
+    /* 9-slice: de yderste 22 pixels af billedet er hjørner/kanter og vises 14px store, midten strækkes. */
+    border-style: solid;
+    border-width: 14px;
+    border-color: transparent;
+    border-image: url("../Asset_SDV/Bundle_Complete_Note.png") 22 fill / 14px stretch;
+    image-rendering: pixelated;
+}
+
+/* Tekstlaget ligger oven på papiret og er en "container", så skriftstørrelsen kan regnes ud fra notens størrelse. */
+.bundle-note-text {
+    position: absolute;
+    inset: -10px; /* Strækker sig ud over papirets kantbræmme, så teksten får mere plads og kan blive større. */
+    container-type: size;
+}
+
+.bundle-note-copy {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0 2%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    color: #5b2b06;
+}
+
+.bundle-note-title {
+    font-size: clamp(0.8rem, min(44cqh, 10.4cqw), 2.2rem);
+    line-height: 1.1;
+}
+
+.bundle-note-name {
+    margin-top: 0.15em;
+    font-size: clamp(0.7rem, min(28cqh, 7cqw), 1.4rem);
+    line-height: 1.1;
+}

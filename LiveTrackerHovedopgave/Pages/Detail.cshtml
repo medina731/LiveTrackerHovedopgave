@@ -71,6 +71,19 @@
                         </header>
 
                         <div class="bundle-body">
+                            @if (bundle.IsComplete)
+                            {
+                                <div class="bundle-note" aria-label="Bundle completed">
+                                    <span class="bundle-note-paper">
+                                        <span class="bundle-note-text">
+                                            <span class="bundle-note-copy">
+                                                <span class="bundle-note-title">Bundle Completed!</span>
+                                                <span class="bundle-note-name">@bundle.BundleName</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </div>
+                            }
                             @if (bundle.Slots.Count > bundle.SlotsRequired)
                             {
                                 <p class="bundle-hint">Deliver @bundle.SlotsRequired of @bundle.Slots.Count items</p>
